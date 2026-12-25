@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #071426;
+  --color-navy-900: #0B1F3A;
+  --color-navy-800: #13325B;
+  --color-navy-700: #1D4E89;
+  --color-teal-800: #095454;
+  --color-teal-700: #0D7A7A;
+  --color-teal-600: #0F9494;
+  --color-teal-100: #E0F5F4;
+  --color-gold-700: #8C6419;
+  --color-gold-600: #B88623;
+  --color-gold-500: #C89732;
+  --color-gold-100: #FBF3DF;
+  --color-surface-canvas: #F4F7FA;
+  --color-surface-subtle: #EAF1F6;
+  --color-surface-border: #D6E0EB;
+  --color-ink-primary: #0B1F3A;
+  --color-ink-body: #1E293B;
+  --color-ink-muted: #475569;
+  --font-display: "Manrope", "Noto Sans Bengali", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Bengali", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #F4F7FA;
+    color: #1E293B;
+  }
+
+  html[lang="bn"] body {
+    font-family: "Noto Sans Bengali", "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  html[lang="bn"] h1,
+  html[lang="bn"] h2,
+  html[lang="bn"] h3,
+  html[lang="bn"] h4 {
+    font-family: "Noto Sans Bengali", "Manrope", system-ui, sans-serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0D7A7A;
+    outline-offset: 2px;
+  }
+}
+
+.page-banner {
+  background: linear-gradient(120deg, #EAF3FA 0%, #F0F8F7 52%, #FAF4E6 100%);
+  border-bottom: 1px solid #D6E0EB;
+}
+
+.hero-backdrop {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(13, 122, 122, 0.11) 0%, transparent 46%),
+    radial-gradient(circle at 88% 12%, rgba(200, 151, 50, 0.13) 0%, transparent 42%),
+    linear-gradient(135deg, #EEF6FA 0%, #FFFFFF 48%, #FBF7EC 100%);
+}
+
+.card-lift {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -12px rgba(11, 31, 58, 0.18);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
