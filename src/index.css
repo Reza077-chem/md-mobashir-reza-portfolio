@@ -19,8 +19,8 @@
   --color-ink-body: #1E293B;
   --color-ink-secondary: #334155;
   --color-ink-muted: #475569;
-  --font-display: "Manrope", "Noto Sans Bengali", system-ui, sans-serif;
-  --font-sans: "Plus Jakarta Sans", "Noto Sans Bengali", system-ui, sans-serif;
+  --font-display: "Manrope", "Noto Sans Bengali", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Bengali", "Noto Sans Devanagari", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
 

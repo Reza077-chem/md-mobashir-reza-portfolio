@@ -242,8 +242,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
               className={({ isActive }) =>
                 `py-1.5 text-[14px] font-semibold whitespace-nowrap shrink-0 transition-colors border-b-2 ${
                   isActive
-                    ? 'text-[#0D9488] border-[#0D9488]'
-                    : 'text-[#334155] border-transparent hover:text-[#0F172A]'
+                    ? 'text-[#0F766E] border-[#0D9488]'
+                    : 'text-[#1E293B] border-transparent hover:text-[#0F172A]'
                 }`
               }
             >
