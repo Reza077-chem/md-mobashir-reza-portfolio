@@ -1,12 +1,13 @@
 export const PROFILE = {
   fullName: 'Md Mobashir Reza',
   fullNameBn: 'মোঃ মোবাশ্বির রেজা',
+  fullNameNe: 'मो. मोबशिर रेजा',
   degreeShort: 'B.Sc. in Applied Chemistry & Chemical Engineering',
   degreeFull: 'B.Sc. in Applied Chemistry and Chemical Engineering (ACCE)',
   university: 'Islamic University, Kushtia-7003, Bangladesh',
   studyPeriod: 'February 2020 – November 2025',
   cgpa: '3.69 / 4.00',
-  standing: 'Ranked 2nd among 40 international students; top 10% of graduating class (per CV)',
+  standing: 'Ranked 2nd among 40 international students · Top 10% of graduating class',
   necTitle: 'General Registered Engineer — Chemical Engineering',
   necOrg: 'Nepal Engineering Council',
   necNumber: '99473',
@@ -15,7 +16,9 @@ export const PROFILE = {
   whatsappDisplay: '+977 980-1772666',
   whatsappUrl: 'https://wa.me/9779801772666',
   linkedin: 'https://www.linkedin.com/in/mdreza11b98',
-  locationNote: 'Kathmandu, Nepal / Kushtia, Bangladesh',
+  googleScholar: 'https://scholar.google.com/citations?hl=en&user=qNWFqfIAAAAJ',
+  researchGate: 'https://www.researchgate.net/profile/Md-Mobashir-Reza',
+  locationNote: 'Kathmandu, Nepal · Kushtia, Bangladesh',
 };
 
 export interface CourseworkCategory {
@@ -30,33 +33,19 @@ export const COURSEWORK_CATEGORIES: CourseworkCategory[] = [
     id: 'materials',
     category: 'Materials & Nanotechnology',
     categoryBn: 'পদার্থবিজ্ঞান ও ন্যানোটেকনোলজি',
-    courses: [
-      'Materials Science',
-      'Nanomaterials and Nanotechnology',
-      'Polymer Chemistry',
-    ],
+    courses: ['Materials Science', 'Nanomaterials and Nanotechnology', 'Polymer Chemistry'],
   },
   {
     id: 'chemistry',
     category: 'Physical & Applied Chemistry',
     categoryBn: 'ভৌত ও ফলিত রসায়ন',
-    courses: [
-      'Electrochemistry',
-      'Chemical Reaction Kinetics',
-      'Medicinal Chemistry',
-    ],
+    courses: ['Electrochemistry', 'Chemical Reaction Kinetics', 'Medicinal Chemistry'],
   },
   {
     id: 'engineering',
     category: 'Chemical Engineering Fundamentals',
     categoryBn: 'কেমিক্যাল ইঞ্জিনিয়ারিং মৌলিক বিষয়',
-    courses: [
-      'Thermodynamics',
-      'Transport Phenomena',
-      'Heat Transfer',
-      'Mass Transfer',
-      'Fluid Mechanics',
-    ],
+    courses: ['Thermodynamics', 'Transport Phenomena', 'Heat Transfer', 'Mass Transfer', 'Fluid Mechanics'],
   },
 ];
 
@@ -66,6 +55,9 @@ export interface MaterialCard {
   classLabel: string;
   note: string;
   noteBn: string;
+  image: string;
+  imageAlt: string;
+  featured?: boolean;
 }
 
 export const MATERIALS_STUDIED: MaterialCard[] = [
@@ -73,57 +65,65 @@ export const MATERIALS_STUDIED: MaterialCard[] = [
     formula: 'TiO₂',
     name: 'Titanium Dioxide',
     classLabel: 'Semiconductor Oxide',
-    note: 'Core photocatalyst investigated in undergraduate thesis via hydrothermal synthesis.',
+    note: 'Core photocatalyst synthesized hydrothermally and investigated during undergraduate thesis research.',
     noteBn: 'স্নাতক থিসিসে হাইড্রোথার্মাল সংশ্লেষণের মাধ্যমে গবেষণাকৃত মূল ফটোক্যাটালিস্ট।',
+    image: '/src/assets/images/material_tio2.jpg',
+    imageAlt: 'Pure white fine crystalline titanium dioxide (TiO₂) nanopowder on a dark watch glass.',
   },
   {
     formula: 'TiO₂/C₃N₄',
     name: 'Titanium Dioxide / Graphitic Carbon Nitride',
     classLabel: 'Heterojunction Nanocomposite',
-    note: 'Fabricated to explore optical response and photocatalytic dye degradation performance.',
-    noteBn: 'অপটিক্যাল বৈশিষ্ট্য ও ফটোক্যাটালিটিক রঞ্জক বিয়োজন দক্ষতা অধ্যয়নের জন্য প্রস্তুতকৃত।',
+    note: 'Engineered to investigate optical absorption and photocatalytic dye degradation performance.',
+    noteBn: 'অপটিক্যাল শোষণ ও ফটোক্যাটালিটিক রঞ্জক বিয়োজন দক্ষতা অধ্যয়নের জন্য প্রস্তুতকৃত।',
+    image: '/src/assets/images/material_tio2_c3n4.jpg',
+    imageAlt: 'Pale yellow-cream TiO₂/g-C₃N₄ heterojunction nanocomposite powder on a clear glass watch glass.',
   },
   {
     formula: 'Cu₂O',
     name: 'Copper(I) Oxide',
-    classLabel: 'PVA-Capped FCC Nanoparticle',
-    note: 'Studied via rapid microwave-assisted synthesis with crystallographic and DFT exploration (manuscript under review).',
-    noteBn: 'দ্রুত মাইক্রোওয়েভ-সহায়তাকৃত সংশ্লেষণ, ক্রিস্টালোগ্রাফিক ও ডিএফটি বিশ্লেষণসহ অধ্যয়নকৃত (পাণ্ডুলিপি পর্যালোচনাধীন)।',
+    classLabel: 'PVA-Capped FCC Nanoparticle · Band Gap ~2.0–2.2 eV',
+    note: 'Reddish-brown cubic (FCC) Cu₂O nanoparticles synthesized via rapid microwave-assisted methods, paired with crystallographic and density functional theory analysis.',
+    noteBn: 'দ্রুত মাইক্রোওয়েভ-সহায়তাকৃত সংশ্লেষণে প্রস্তুত লালচে-বাদামি কিউবিক (FCC) Cu₂O ন্যানোকণা; ক্রিস্টালোগ্রাফিক ও ডিএফটি বিশ্লেষণসহ অধ্যয়নকৃত।',
+    image: '/images/cu2o-nanoparticles.png',
+    imageAlt: 'Copper(I) Oxide (Cu₂O) reddish-brown nanopowder vial with magnified cubic (FCC) nanoparticles and Cu⁺/O²⁻ crystal lattice diagram.',
+    featured: true,
   },
   {
     formula: 'γ-Al₂O₃',
     name: 'Gamma-Alumina',
     classLabel: 'Nanocrystalline Ceramic',
-    note: 'Co-authored investigation on crystal growth behavior in high-pressure spark plasma sintered material.',
-    noteBn: 'হাই-প্রেশার স্পার্ক প্লাজমা সিন্টার্ড ন্যানোক্রিস্টালাইন γ-অ্যালুমিনার ক্রিস্টাল গ্রোথ বিশ্লেষণে সহ-লেখক হিসেবে কাজ।',
+    note: 'Co-authored crystallographic study of high-pressure spark plasma sintered nanocrystalline alumina.',
+    noteBn: 'হাই-প্রেশার স্পার্ক প্লাজমা সিন্টার্ড ন্যানোক্রিস্টালাইন γ-অ্যালুমিনার ক্রিস্টাল গ্রোথ বিশ্লেষণে সহ-লেখক হিসেবে অবদান।',
+    image: '/src/assets/images/material_gamma_al2o3.jpg',
+    imageAlt: 'Fine snowy-white gamma-alumina (γ-Al₂O₃) powder beside two pressed sintered white ceramic pellets.',
   },
   {
     formula: 'CuS',
     name: 'Hexagonal Copper Sulfide',
     classLabel: 'Metal Sulfide Nanoparticle',
-    note: 'Presented as a research poster on rapid microwave-assisted green synthesis for environmental applications.',
-    noteBn: 'পরিবেশগত প্রয়োগের জন্য দ্রুত মাইক্রোওয়েভ-সহায়তাকৃত সবুজ সংশ্লেষণ বিষয়ক গবেষণা পোস্টার উপস্থাপন।',
+    note: 'Microwave-assisted green synthesis of hexagonal CuS nanostructures for environmental applications.',
+    noteBn: 'পরিবেশগত প্রয়োগের জন্য দ্রুত মাইক্রোওয়েভ-সহায়তাকৃত সবুজ সংশ্লেষণে প্রস্তুত হেক্সাগোনাল CuS ন্যানোকণা।',
+    image: '/src/assets/images/material_cus.jpg',
+    imageAlt: 'Deep indigo-black covellite copper sulfide (CuS) nanopowder inside a white porcelain dish.',
   },
   {
     formula: 'ZnO',
     name: 'Zinc Oxide',
     classLabel: 'Metal Oxide Semiconductor',
-    note: 'Supported wet-chemical preparation and characterization workflows (per CV/BCSIR record).',
-    noteBn: 'ওয়েট-কেমিক্যাল প্রস্তুতি ও ক্যারেক্টারাইজেশন কার্যক্রমে সহায়তা (সিভি/বিসিএসআইআর রেকর্ড অনুযায়ী)।',
-  },
-  {
-    formula: 'CuO',
-    name: 'Copper(II) Oxide',
-    classLabel: 'Transition Metal Oxide',
-    note: 'Included in nanomaterial synthesis and documentation activities (per CV/BCSIR record).',
-    noteBn: 'ন্যানোম্যাটেরিয়াল সংশ্লেষণ ও ডকুমেন্টেশন কার্যক্রমের অন্তর্ভুক্ত (সিভি/বিসিএসআইআর রেকর্ড অনুযায়ী)।',
+    note: 'Wet-chemical synthesis, stabilization, and structural characterization support at BCSIR.',
+    noteBn: 'বিসিএসআইআর-এ ওয়েট-কেমিক্যাল সংশ্লেষণ ও গঠনগত ক্যারেক্টারাইজেশন কার্যক্রমে অংশগ্রহণ।',
+    image: '/src/assets/images/material_zno.jpg',
+    imageAlt: 'Soft airy white zinc oxide (ZnO) semiconductor nanopowder resting on a dark slate ceramic dish.',
   },
   {
     formula: 'GO/ZnO',
     name: 'Graphene Oxide / Zinc Oxide',
     classLabel: 'Carbon–Oxide Nanocomposite',
-    note: 'Explored within nanocomposite wet-chemical preparation workflows (per CV/BCSIR record).',
-    noteBn: 'ন্যানোকম্পোজিট ওয়েট-কেমিক্যাল প্রস্তুতি কার্যক্রমের আওতায় অধ্যয়নকৃত (সিভি/বিসিএসআইআর রেকর্ড অনুযায়ী)।',
+    note: 'Composite preparation supporting interfacial dispersion and functional material characterization.',
+    noteBn: 'ইন্টারফেসিয়াল ডিসপারশন ও কার্যকরী পদার্থ ক্যারেক্টারাইজেশনের জন্য প্রস্তুতকৃত ন্যানোকম্পোজিট।',
+    image: '/src/assets/images/material_go_zno.jpg',
+    imageAlt: 'Dark brownish-charcoal flaky graphene oxide / zinc oxide (GO/ZnO) nanocomposite powder on a clear watch glass.',
   },
 ];
 
@@ -131,11 +131,14 @@ export interface CharacterizationTechnique {
   code: string;
   name: string;
   nameBn: string;
-  involvement: 'Direct Support & Analysis' | 'Collaborative Characterization' | 'Sample Preparation & Collaborative';
+  involvement: 'Direct Support & Analysis' | 'Collaborative Characterization' | 'Sample Preparation & Collaborative' | 'Target Graduate Capability';
   purpose: string;
   purposeBn: string;
   dataOutput: string;
-  schematicId: 'xrd' | 'dls' | 'ftir' | 'uvvis' | 'sem' | 'tem' | 'edx';
+  schematicId: 'xrd' | 'dls' | 'ftir' | 'uvvis' | 'sem' | 'tem' | 'edx' | 'echem';
+  instrumentImage: string;
+  instrumentAlt: string;
+  instrumentCaption: string;
 }
 
 export const CHARACTERIZATION_TECHNIQUES: CharacterizationTechnique[] = [
@@ -148,6 +151,9 @@ export const CHARACTERIZATION_TECHNIQUES: CharacterizationTechnique[] = [
     purposeBn: 'ডিফ্র্যাকশন প্যাটার্নের মাধ্যমে ক্রিস্টালাইন ফেজ, ক্রিস্টাল গঠন, পিক অবস্থান ও ক্রিস্টালোগ্রাফিক বৈশিষ্ট্য পরীক্ষা করে।',
     dataOutput: 'Diffraction angle (2θ) vs. intensity profiles; phase identification',
     schematicId: 'xrd',
+    instrumentImage: '/images/xrd-instrument.jpg',
+    instrumentAlt: 'Floor-standing X-Ray Diffractometer (XRD) with open glass safety doors showing the Bragg-Brentano goniometer ring, X-ray tube and detector arms, powder sample stage, and control monitor.',
+    instrumentCaption: 'X-ray Diffractometer (XRD) setup for crystal phase identification and Bragg reflection analysis.',
   },
   {
     code: 'UV–Vis',
@@ -158,26 +164,35 @@ export const CHARACTERIZATION_TECHNIQUES: CharacterizationTechnique[] = [
     purposeBn: 'অপটিক্যাল শোষণ বৈশিষ্ট্য পরীক্ষা করে এবং অপটিক্যাল ধর্ম ও ফটোক্যাটালিটিক রঞ্জক বিয়োজন পরীক্ষায় সহায়তা করে।',
     dataOutput: 'Wavelength (nm) vs. absorbance curves; degradation monitoring',
     schematicId: 'uvvis',
+    instrumentImage: '/images/uv-vis-instrument.jpg',
+    instrumentAlt: 'Double-beam UV-Visible spectrophotometer with open lid displaying two quartz sample cuvettes.',
+    instrumentCaption: 'Double-beam UV-Vis Spectrophotometer for optical absorption and Tauc band gap determination.',
   },
   {
     code: 'FTIR',
     name: 'Fourier-Transform Infrared Spectroscopy',
     nameBn: 'ফুরিয়ার-ট্রান্সফর্ম ইনফ্রারেড স্পেকট্রোস্কোপি (FTIR)',
     involvement: 'Sample Preparation & Collaborative',
-    purpose: 'Helps identify vibrational features associated with chemical bonds and surface functional groups in synthesized nanomaterials.',
-    purposeBn: 'সংশ্লেষিত ন্যানোম্যাটেরিয়ালে রাসায়নিক বন্ধন ও পৃষ্ঠের কার্যকরী মূলকের কম্পনজনিত বৈশিষ্ট্য শনাক্ত করতে সহায়তা করে।',
+    purpose: 'Identifies vibrational features associated with chemical bonds and surface functional groups in synthesized nanomaterials.',
+    purposeBn: 'সংশ্লেষিত ন্যানোম্যাটেরিয়ালে রাসায়নিক বন্ধন ও পৃষ্ঠের কার্যকরী মূলকের কম্পনজনিত বৈশিষ্ট্য শনাক্ত করে।',
     dataOutput: 'Wavenumber (cm⁻¹) vs. transmittance bands',
     schematicId: 'ftir',
+    instrumentImage: '/images/ftir-instrument.jpg',
+    instrumentAlt: 'Benchtop ATR-FTIR spectrometer equipped with stainless-steel crystal sampling plate and pressure clamp tower.',
+    instrumentCaption: 'ATR-FTIR Spectrometer for surface functional group and chemical bond verification.',
   },
   {
     code: 'DLS',
     name: 'Dynamic Light Scattering',
     nameBn: 'ডায়নামিক লাইট স্ক্যাটারিং (DLS)',
     involvement: 'Sample Preparation & Collaborative',
-    purpose: 'Estimates hydrodynamic particle-size distributions in suspension and provides polydispersity information. Zeta potential requires appropriate electrokinetic measurement capabilities.',
-    purposeBn: 'সাসপেনশনে কণার আকারের বণ্টন ও পলিডিস্পারসিটি সম্পর্কে ধারণা দেয়। জেটা পটেনশিয়ালের জন্য উপযুক্ত ইলেকট্রোকাইনেটিক পরিমাপ ব্যবস্থা প্রয়োজন হয়।',
+    purpose: 'Estimates hydrodynamic particle-size distributions in suspension and provides polydispersity index (PDI) insights.',
+    purposeBn: 'সাসপেনশনে কণার আকারের বণ্টন ও পলিডিস্পারসিটি সূচক (PDI) সম্পর্কে ধারণা দেয়।',
     dataOutput: 'Size distribution by intensity & polydispersity index (PDI)',
     schematicId: 'dls',
+    instrumentImage: '/images/dls-instrument.jpg',
+    instrumentAlt: 'Benchtop Dynamic Light Scattering (DLS) particle-size analyzer with front-loaded clear cuvette chamber.',
+    instrumentCaption: 'Dynamic Light Scattering (DLS) analyzer for hydrodynamic size distribution and colloidal stability.',
   },
   {
     code: 'SEM',
@@ -188,91 +203,123 @@ export const CHARACTERIZATION_TECHNIQUES: CharacterizationTechnique[] = [
     purposeBn: 'পৃষ্ঠের গঠনাকৃতি (মরফোলজি), কণার সমষ্টিকরণ ও মাইক্রো/ন্যানো-স্কেলের পৃষ্ঠতলীয় বৈশিষ্ট্য প্রদর্শন করে।',
     dataOutput: 'Surface micrographs across magnification scales',
     schematicId: 'sem',
+    instrumentImage: '/images/sem-instrument.jpg',
+    instrumentAlt: 'Scanning Electron Microscope (SEM) featuring brushed stainless-steel electron column, vacuum chamber viewport, and control desk.',
+    instrumentCaption: 'Scanning Electron Microscope (SEM) workstation for nanoscale surface morphology imaging.',
   },
   {
     code: 'TEM',
     name: 'Transmission Electron Microscopy',
     nameBn: 'ট্রান্সমিশন ইলেকট্রন মাইক্রোস্কোপি (TEM)',
     involvement: 'Collaborative Characterization',
-    purpose: 'Provides high-resolution information about internal structure, particle boundaries, and nanoscale morphology.',
+    purpose: 'Reveals internal structure, crystal lattice boundaries, and high-resolution nanoscale morphology.',
     purposeBn: 'অভ্যন্তরীণ গঠন, কণার সীমানা ও ন্যানোস্কেল মরফোলজি সম্পর্কে উচ্চ-রেজোলিউশন তথ্য প্রদান করে।',
     dataOutput: 'Internal nanoscale transmission micrographs',
     schematicId: 'tem',
+    instrumentImage: '/images/tem-instrument.jpg',
+    instrumentAlt: 'High-resolution tall vertical Transmission Electron Microscope (TEM) column inside an electron microscopy suite.',
+    instrumentCaption: 'Transmission Electron Microscope (TEM) for internal nanostructure and lattice fringe resolution.',
   },
   {
     code: 'EDX',
     name: 'Energy-Dispersive X-Ray Spectroscopy',
     nameBn: 'এনার্জি-ডিসপারসিভ এক্স-রে স্পেকট্রোস্কোপি (EDX)',
     involvement: 'Collaborative Characterization',
-    purpose: 'Helps investigate elemental composition and confirm presence of target elements alongside electron microscopy.',
-    purposeBn: 'ইলেকট্রন মাইক্রোস্কোপির পাশাপাশি মৌলিক উপাদানগত গঠন যাচাই করতে সহায়তা করে।',
+    purpose: 'Investigates elemental composition and confirms target elements alongside electron microscopy.',
+    purposeBn: 'ইলেকট্রন মাইক্রোস্কোপির পাশাপাশি মৌলিক উপাদানগত গঠন যাচাই করে।',
     dataOutput: 'Characteristic X-ray energy peaks & elemental signals',
     schematicId: 'edx',
+    instrumentImage: '/images/edx-instrument.jpg',
+    instrumentAlt: 'Energy-Dispersive X-Ray Spectroscopy (EDX) silicon drift detector mounted obliquely on an SEM vacuum chamber flange.',
+    instrumentCaption: 'Energy-Dispersive X-ray Spectroscopy (EDX) detector for elemental composition and mapping.',
+  },
+  {
+    code: 'Electrochemistry',
+    name: 'Electrochemical Workstation (Potentiostat)',
+    nameBn: 'তড়িৎ-রাসায়নিক ওয়ার্কস্টেশন (পটেনশিওস্ট্যাট)',
+    involvement: 'Target Graduate Capability',
+    purpose: 'Evaluates redox kinetics, charge-transfer resistance, and electrocatalytic/battery electrode performance via cyclic voltammetry (CV), linear sweep voltammetry (LSV), and electrochemical impedance spectroscopy (EIS).',
+    purposeBn: 'সাইক্লিক ভোল্টামেট্রি (CV) ও ইলেকট্রোকেমিক্যাল ইম্পিডেন্স স্পেকট্রোস্কোপির (EIS) মাধ্যমে ইলেকট্রোড ও ক্যাটালিস্টের কর্মক্ষমতা মূল্যায়ন।',
+    dataOutput: 'Cyclic voltammograms (CV), EIS Nyquist plots, HER/OER polarization curves',
+    schematicId: 'echem',
+    instrumentImage: '/images/potentiostat-instrument.jpg',
+    instrumentAlt: 'Three-electrode electrochemical workstation (potentiostat) connected to a glass cell with working, counter, and reference electrodes.',
+    instrumentCaption: 'Three-electrode Electrochemical Workstation (Potentiostat) for CV and EIS testing.',
   },
 ];
 
+export type PublicationStatus = 'Published' | 'Under Review' | 'In Preparation';
+
 export interface PublicationItem {
   id: string;
-  type: 'published' | 'under-review' | 'poster';
-  statusLabel: string;
-  statusLabelBn: string;
+  status: PublicationStatus;
   title: string;
   authors: string;
-  authorNote: string;
   venue: string;
-  year: string;
-  summary: string;
-  summaryBn: string;
-  focusAreas: string[];
-  verificationNote: string;
-  doi?: string;
+  date: string;
+  abstract: string;
+  abstractBn?: string;
+  keywords: string[];
+  doiUrl?: string;
+  fileId?: string;
 }
 
-export const PUBLICATIONS: PublicationItem[] = [
+export const INITIAL_PUBLICATIONS: PublicationItem[] = [
   {
     id: 'pub-gamma-alumina-2026',
-    type: 'published',
-    statusLabel: 'Published (Verify Publisher Record)',
-    statusLabelBn: 'প্রকাশিত (প্রকাশকের রেকর্ড যাচাইযোগ্য)',
+    status: 'Published',
     title: 'Crystal Growth Behavior of High-Pressure Induced Spark Plasma Sintered Nanocrystalline γ-Alumina: Crystallographic Parameter Investigation Insights',
     authors: 'S. Mondal, …, M. M. Reza, et al.',
-    authorNote: 'CV lists S. Mondal as first author and M. M. Reza among co-authors. Complete author list will be added once verified against the publisher record.',
     venue: 'Chemistry of Inorganic Materials',
-    year: '2026',
-    summary: 'Investigates crystal growth behavior and crystallographic parameters of nanocrystalline γ-Al₂O₃ processed via high-pressure induced spark plasma sintering.',
-    summaryBn: 'হাই-প্রেশার স্পার্ক প্লাজমা সিন্টারিং প্রক্রিয়ায় প্রস্তুত ন্যানোক্রিস্টালাইন γ-Al₂O₃-এর ক্রিস্টাল বৃদ্ধি ও ক্রিস্টালোগ্রাফিক প্যারামিটার বিশ্লেষণ।',
-    focusAreas: ['γ-Al₂O₃', 'Crystallography', 'Spark Plasma Sintering', 'Nanocrystalline Ceramics'],
-    verificationNote: 'Official DOI and complete author order to be appended upon publisher record confirmation. No fabricated identifier is displayed.',
+    date: '2026',
+    abstract:
+      'Investigates crystal growth behavior and crystallographic parameters of nanocrystalline γ-Al₂O₃ processed via high-pressure induced spark plasma sintering, offering structural insights relevant to high-performance ceramic nanomaterials.',
+    abstractBn:
+      'হাই-প্রেশার স্পার্ক প্লাজমা সিন্টারিং প্রক্রিয়ায় প্রস্তুত ন্যানোক্রিস্টালাইন γ-Al₂O₃-এর ক্রিস্টাল বৃদ্ধি ও ক্রিস্টালোগ্রাফিক প্যারামিটার বিশ্লেষণ।',
+    keywords: ['γ-Al₂O₃', 'Crystallography', 'Spark Plasma Sintering', 'Nanocrystalline Ceramics'],
   },
   {
     id: 'pub-cu2o-review',
-    type: 'under-review',
-    statusLabel: 'Manuscript Under Review',
-    statusLabelBn: 'পাণ্ডুলিপি পর্যালোচনাধীন',
+    status: 'Under Review',
     title: 'Rapid Microwave-Radiation Induced PVA-Capped FCC Copper(I) Oxide Nanoparticles: Crystallographic and Density Functional Theory Exploration Insights',
-    authors: 'Author list to be confirmed upon publication',
-    authorNote: 'Final author list, journal spelling, and manuscript status should be confirmed before public citation.',
+    authors: 'Md Mobashir Reza, et al.',
     venue: 'Nanostructure',
-    year: 'Under Review',
-    summary: 'Explores rapid microwave-assisted synthesis of PVA-capped FCC Cu₂O nanoparticles, combining crystal structure analysis, optical behavior, nanoparticle characterization, and density functional theory (DFT) insights.',
-    summaryBn: 'দ্রুত মাইক্রোওয়েভ-সহায়তায় PVA-ক্যাপড FCC Cu₂O ন্যানোকণার সংশ্লেষণ, ক্রিস্টাল গঠন, অপটিক্যাল বৈশিষ্ট্য, ক্যারেক্টারাইজেশন এবং ডিএফটি বিশ্লেষণ।',
-    focusAreas: ['Cu₂O', 'Microwave-Assisted Synthesis', 'PVA Capping', 'DFT Exploration'],
-    verificationNote: 'Explicitly listed as Under Review — not an accepted or published article.',
+    date: '2026',
+    abstract:
+      'Explores rapid microwave-assisted synthesis of PVA-capped FCC Cu₂O nanoparticles, combining crystal structure analysis, optical behavior, nanoparticle characterization, and density functional theory (DFT) insights.',
+    abstractBn:
+      'দ্রুত মাইক্রোওয়েভ-সহায়তায় PVA-ক্যাপড FCC Cu₂O ন্যানোকণার সংশ্লেষণ, ক্রিস্টাল গঠন, অপটিক্যাল বৈশিষ্ট্য, ক্যারেক্টারাইজেশন এবং ডিএফটি বিশ্লেষণ।',
+    keywords: ['Cu₂O', 'Microwave-Assisted Synthesis', 'PVA Capping', 'DFT Exploration'],
   },
+];
+
+export interface PresentationItem {
+  id: string;
+  title: string;
+  conference: string;
+  location: string;
+  date: string;
+  format: 'Poster Presentation' | 'Oral Presentation';
+  summary: string;
+  summaryBn?: string;
+  keywords: string[];
+  fileId?: string;
+}
+
+export const INITIAL_PRESENTATIONS: PresentationItem[] = [
   {
     id: 'poster-cus-2025',
-    type: 'poster',
-    statusLabel: 'Research Poster Presentation',
-    statusLabelBn: 'গবেষণা পোস্টার উপস্থাপনা',
     title: 'Rapid Microwave-Assisted Green Synthesis of Hexagonal CuS Nanoparticles for Advanced Environmental Applications',
-    authors: 'Md Mobashir Reza',
-    authorNote: 'Presented at Islamic University, Bangladesh.',
-    venue: 'Islamic University, Bangladesh',
-    year: 'December 2025',
-    summary: 'Academic research poster presenting microwave-assisted green synthesis of hexagonal CuS nanoparticles and communicating their potential relevance for environmental applications.',
-    summaryBn: 'উন্নত পরিবেশগত প্রয়োগের জন্য হেক্সাগোনাল CuS ন্যানোকণার দ্রুত মাইক্রোওয়েভ-সহায়তাকৃত সবুজ সংশ্লেষণ নিয়ে একাডেমিক পোস্টার উপস্থাপনা।',
-    focusAreas: ['CuS', 'Green Synthesis', 'Microwave Method', 'Environmental Applications'],
-    verificationNote: 'Actual poster image can be attached via the Poster Preview control below or permanently placed in public assets.',
+    conference: 'Islamic University Research Symposium',
+    location: 'Islamic University, Kushtia, Bangladesh',
+    date: 'December 2025',
+    format: 'Poster Presentation',
+    summary:
+      'Academic research poster presenting microwave-assisted green synthesis of hexagonal CuS nanoparticles and communicating their relevance for sustainable environmental and catalytic applications.',
+    summaryBn:
+      'উন্নত পরিবেশগত প্রয়োগের জন্য হেক্সাগোনাল CuS ন্যানোকণার দ্রুত মাইক্রোওয়েভ-সহায়তাকৃত সবুজ সংশ্লেষণ নিয়ে একাডেমিক পোস্টার উপস্থাপনা।',
+    keywords: ['CuS', 'Green Synthesis', 'Microwave Method', 'Environmental Applications'],
+    fileId: 'research-poster',
   },
 ];
 
@@ -287,20 +334,43 @@ export interface ResearchDirection {
   description: string;
   descriptionBn: string;
   topics: string[];
-  contextNote?: string;
 }
 
 export const RESEARCH_DIRECTIONS: ResearchDirection[] = [
   {
-    id: 'catalysis',
+    id: 'energy',
     tier: 'primary',
     code: 'A',
+    title: 'Battery Materials & Electrochemical Energy Storage',
+    titleBn: 'ব্যাটারি ম্যাটেরিয়ালস ও তড়িৎ-রাসায়নিক শক্তি সঞ্চয়',
+    subtitle: 'First Research Priority · Core MS/PhD Direction',
+    subtitleBn: 'প্রথম গবেষণার অগ্রাধিকার · মূল MS/PhD লক্ষ্য',
+    description:
+      'Focused on engineering nanostructured electrode materials, transition metal oxide/sulfide/carbon composites, and stable electrode–electrolyte interfaces for next-generation lithium-ion and sodium-ion batteries, alongside electrochemical energy conversion devices.',
+    descriptionBn:
+      'পরবর্তী প্রজন্মের লিথিয়াম-আয়ন ও সোডিয়াম-আয়ন ব্যাটারির জন্য ন্যানোস্ট্রাকচার্ড ইলেকট্রোড পদার্থ, ট্রানজিশন মেটাল অক্সাইড/সালফাইড/কার্বন কম্পোজিট এবং স্থিতিশীল ইলেকট্রোড–ইলেকট্রোলাইট ইন্টারফেস উন্নয়ন।',
+    topics: [
+      'Lithium-ion battery anode & cathode materials',
+      'Sodium-ion battery electrode architectures',
+      'Metal oxide, sulfide & carbon nanocomposites',
+      'Electrode–electrolyte interface stability',
+      'Solid-state & polymer nanocomposite electrolytes',
+      'Fuel cell catalysts & functional membranes',
+      'Perovskite solar cells & piezoelectric devices',
+    ],
+  },
+  {
+    id: 'catalysis',
+    tier: 'primary',
+    code: 'B',
     title: 'Catalyst Development for Hydrogen Production',
     titleBn: 'হাইড্রোজেন উৎপাদনের জন্য ক্যাটালিস্ট উন্নয়ন',
-    subtitle: 'Central Research Priority — bridging photocatalysis to green H₂',
-    subtitleBn: 'মূল গবেষণার অগ্রাধিকার — ফটোক্যাটালিসিস থেকে সবুজ হাইড্রোজেন উৎপাদন',
-    description: 'Building on my wet-chemical synthesis experience with TiO₂-, Cu₂O-, CuS-, γ-Al₂O₃-, ZnO-, CuO-, and GO/ZnO-based nanomaterials, my primary goal is developing efficient, durable, and low-cost catalysts for photocatalytic and electrocatalytic hydrogen production (water splitting, HER, and OER) through heterojunction engineering, defect control, and interfacial charge-transfer optimization.',
-    descriptionBn: 'TiO₂, Cu₂O, CuS, γ-Al₂O₃, ZnO, CuO এবং GO/ZnO-ভিত্তিক ন্যানোম্যাটেরিয়ালসের ওয়েট-কেমিক্যাল সংশ্লেষণ অভিজ্ঞতার ওপর নির্ভর করে হেটারোজাংশন ডিজাইন, ডিফেক্ট ইঞ্জিনিয়ারিং ও চার্জ-ট্রান্সফার উন্নয়নের মাধ্যমে ফটোক্যাটালিটিক ও ইলেকট্রোক্যাটালিটিক হাইড্রোজেন উৎপাদনের (ওয়াটার স্প্লিটিং, HER ও OER) জন্য দক্ষ ও টেকসই ক্যাটালিস্ট উন্নয়ন।',
+    subtitle: 'Second Research Priority · Green H₂ Catalysis',
+    subtitleBn: 'দ্বিতীয় গবেষণার অগ্রাধিকার · সবুজ হাইড্রোজেন ক্যাটালিসিস',
+    description:
+      'Building on wet-chemical synthesis experience with TiO₂-, Cu₂O-, CuS-, γ-Al₂O₃-, ZnO-, and GO/ZnO-based nanomaterials to design efficient, durable, earth-abundant catalysts for photocatalytic and electrocatalytic hydrogen production (water splitting, HER, and OER).',
+    descriptionBn:
+      'TiO₂, Cu₂O, CuS, γ-Al₂O₃, ZnO এবং GO/ZnO-ভিত্তিক ন্যানোম্যাটেরিয়ালসের অভিজ্ঞতার ওপর ভিত্তি করে ফটোক্যাটালিটিক ও ইলেকট্রোক্যাটালিটিক হাইড্রোজেন উৎপাদনের (ওয়াটার স্প্লিটিং, HER ও OER) জন্য দক্ষ ও টেকসই ক্যাটালিস্ট উন্নয়ন।',
     topics: [
       'Photocatalytic hydrogen evolution (H₂)',
       'Electrocatalysts for HER & OER (water splitting)',
@@ -313,35 +383,17 @@ export const RESEARCH_DIRECTIONS: ResearchDirection[] = [
     ],
   },
   {
-    id: 'energy',
-    tier: 'primary',
-    code: 'B',
-    title: 'Battery Materials & Electrochemical Energy Storage',
-    titleBn: 'ব্যাটারি ম্যাটেরিয়ালস ও তড়িৎ-রাসায়নিক শক্তি সঞ্চয়',
-    subtitle: 'Core Graduate Research Focus — targeted MS/PhD direction',
-    subtitleBn: 'স্নাতকোত্তর গবেষণার অন্যতম মূল লক্ষ্য',
-    description: 'Strongly focused on advancing nanostructured electrode materials, oxide/sulfide/carbon composites, and stable electrode–electrolyte interfaces for next-generation lithium-ion and sodium-ion batteries, alongside broader interests in fuel cells and sustainable energy conversion. These are targeted postgraduate research goals rather than completed prior battery-testing experience.',
-    descriptionBn: 'পরবর্তী প্রজন্মের লিথিয়াম-আয়ন ও সোডিয়াম-আয়ন ব্যাটারির জন্য ন্যানোস্ট্রাকচার্ড ইলেকট্রোড পদার্থ, অক্সাইড/সালফাইড/কার্বন কম্পোজিট এবং স্থিতিশীল ইলেকট্রোড–ইলেকট্রোলাইট ইন্টারফেস উন্নয়নে গভীর আগ্রহ। এগুলো আমার লক্ষ্যকৃত স্নাতকোত্তর গবেষণার ক্ষেত্র।',
-    topics: [
-      'Lithium-ion battery anode & cathode materials',
-      'Sodium-ion battery electrode architectures',
-      'Metal oxide, sulfide & carbon nanocomposites',
-      'Electrode–electrolyte interface stability',
-      'Solid-state & polymer nanocomposite electrolytes',
-      'Fuel cell catalysts & functional membranes',
-      'Perovskite solar cells & piezoelectric devices',
-    ],
-  },
-  {
     id: 'environmental-water',
     tier: 'primary',
     code: 'C',
     title: 'Environmental Materials and Water Treatment',
     titleBn: 'পরিবেশগত পদার্থ ও পানি পরিশোধন',
-    subtitle: 'Connected to undergraduate photocatalysis thesis',
-    subtitleBn: 'স্নাতক পর্যায়ের ফটোক্যাটালিসিস থিসিসের সাথে সংযুক্ত',
-    description: 'Extending nanomaterials experience (TiO₂, CuS, ZnO, CuO, GO/ZnO, and related nanocomposites) toward practical pollutant degradation, adsorbents, modified separation membranes, and solar-driven water purification.',
-    descriptionBn: 'TiO₂, CuS, ZnO, CuO, GO/ZnO ও সংশ্লিষ্ট ন্যানোকম্পোজিট নিয়ে কাজের অভিজ্ঞতাকে দূষক বিয়োজন, অ্যাডজরবেন্ট, মেমব্রেন পরিবর্তন ও সৌর-চালিত পানি পরিশোধনের দিকে সম্প্রসারণ।',
+    subtitle: 'Third Research Direction · Sustainable Remediation',
+    subtitleBn: 'তৃতীয় গবেষণার দিক · টেকসই পরিবেশ সুরক্ষা',
+    description:
+      'Extending nanomaterials experience across TiO₂, Cu₂O, CuS, ZnO, GO/ZnO, and related nanocomposites toward practical pollutant degradation, engineered adsorbents, modified separation membranes, and solar-driven water purification.',
+    descriptionBn:
+      'TiO₂, Cu₂O, CuS, ZnO, GO/ZnO ও সংশ্লিষ্ট ন্যানোকম্পোজিট নিয়ে কাজের অভিজ্ঞতাকে দূষক বিয়োজন, অ্যাডজরবেন্ট, মেমব্রেন পরিবর্তন ও সৌর-চালিত পানি পরিশোধনের দিকে সম্প্রসারণ।',
     topics: [
       'Photocatalytic pollutant degradation',
       'Nanomaterial-based adsorbents',
@@ -357,10 +409,12 @@ export const RESEARCH_DIRECTIONS: ResearchDirection[] = [
     code: 'D',
     title: 'Smart Sensors and Biomedical Materials',
     titleBn: 'স্মার্ট সেন্সর ও বায়োমেডিকেল পদার্থ',
-    subtitle: 'Future Interdisciplinary Interest',
-    subtitleBn: 'ভবিষ্যৎ আন্তঃবিভাগীয় আগ্রহ',
-    description: 'Interest in functional nanocomposites for selective sensing, diagnostic interfaces, and protective antibacterial or antiviral surface coatings.',
-    descriptionBn: 'সেন্সিং ডিভাইস, ডায়াগনস্টিক ইন্টারফেস এবং জীবাণুনাশক বা ভাইরাস-প্রতিরোধী পৃষ্ঠের আবরণের জন্য কার্যকরী ন্যানোকম্পোজিট।',
+    subtitle: 'Interdisciplinary Interest',
+    subtitleBn: 'আন্তঃবিভাগীয় আগ্রহ',
+    description:
+      'Functional nanocomposites for selective gas and chemical sensing, non-invasive diagnostic interfaces, and protective antibacterial or antiviral surface coatings.',
+    descriptionBn:
+      'গ্যাস ও রাসায়নিক সেন্সিং, ডায়াগনস্টিক ইন্টারফেস এবং জীবাণুনাশক বা ভাইরাস-প্রতিরোধী পৃষ্ঠের আবরণের জন্য কার্যকরী ন্যানোকম্পোজিট।',
     topics: [
       'Nanocomposite-based gas sensors',
       'Chemical sensors',
@@ -375,10 +429,12 @@ export const RESEARCH_DIRECTIONS: ResearchDirection[] = [
     code: 'E',
     title: 'Sustainable Construction and Polymer Composites',
     titleBn: 'টেকসই নির্মাণ ও পলিমার কম্পোজিট',
-    subtitle: 'Future Interdisciplinary Interest',
-    subtitleBn: 'ভবিষ্যৎ আন্তঃবিভাগীয় আগ্রহ',
-    description: 'Exploring industrial-waste-derived binders, fire-retardant nano-additives, and engineered polymer nanocomposite fibers for lower-impact structural materials.',
-    descriptionBn: 'শিল্পবর্জ্য-ভিত্তিক জিওপলিমার, অগ্নি-নিরোধক ন্যানো-অ্যাডিটিভ ও ত্রিমাত্রিক প্রিন্টযোগ্য পলিমার ন্যানোকম্পোজিটের সম্ভাবনা।',
+    subtitle: 'Interdisciplinary Interest',
+    subtitleBn: 'আন্তঃবিভাগীয় আগ্রহ',
+    description:
+      'Industrial-waste-derived geopolymer binders, fire-retardant nano-additives, and engineered polymer nanocomposite fibers for durable low-carbon structural materials.',
+    descriptionBn:
+      'শিল্পবর্জ্য-ভিত্তিক জিওপলিমার, অগ্নি-নিরোধক ন্যানো-অ্যাডিটিভ ও ত্রিমাত্রিক প্রিন্টযোগ্য পলিমার ন্যানোকম্পোজিট।',
     topics: [
       'Geopolymer concrete from industrial waste',
       'Fire-retardant nano-additives',
@@ -393,10 +449,12 @@ export const RESEARCH_DIRECTIONS: ResearchDirection[] = [
     code: 'F',
     title: 'Metallurgy, Ceramics, and Surface Engineering',
     titleBn: 'মেটালার্জি, সিরামিক ও সারফেস ইঞ্জিনিয়ারিং',
-    subtitle: 'Future Interdisciplinary Interest',
-    subtitleBn: 'ভবিষ্যৎ আন্তঃবিভাগীয় আগ্রহ',
-    description: 'Interest in structural ceramics, nanocrystalline alloys, and anti-corrosion protective coatings engineered for harsh industrial environments.',
-    descriptionBn: 'কঠোর শিল্প পরিবেশের জন্য স্ট্রাকচারাল সিরামিক, ন্যানোক্রিস্টালাইন অ্যালয় ও ক্ষয়-প্রতিরোধী আবরণ।',
+    subtitle: 'Interdisciplinary Interest',
+    subtitleBn: 'আন্তঃবিভাগীয় আগ্রহ',
+    description:
+      'Structural ceramics, nanocrystalline alloys, and anti-corrosion protective coatings designed for demanding industrial and energy-infrastructure environments.',
+    descriptionBn:
+      'কঠোর শিল্প ও জ্বালানি অবকাঠামোর জন্য স্ট্রাকচারাল সিরামিক, ন্যানোক্রিস্টালাইন অ্যালয় ও ক্ষয়-প্রতিরোধী আবরণ।',
     topics: [
       'Nanocrystalline alloys',
       'Structural ceramics',
@@ -404,7 +462,6 @@ export const RESEARCH_DIRECTIONS: ResearchDirection[] = [
       'Protective surface engineering',
       'Coatings for high-voltage insulators',
     ],
-    contextNote: 'Demanding industrial energy infrastructure (for example, Qatar’s oil and gas sector) is noted strictly as a potential future application context — no existing affiliation or partnership is implied.',
   },
   {
     id: 'desalination',
@@ -412,10 +469,12 @@ export const RESEARCH_DIRECTIONS: ResearchDirection[] = [
     code: 'G',
     title: 'Water Desalination and Membrane Technology',
     titleBn: 'পানি লবণমুক্তকরণ ও মেমব্রেন প্রযুক্তি',
-    subtitle: 'Future Interdisciplinary Interest',
-    subtitleBn: 'ভবিষ্যৎ আন্তঃবিভাগীয় আগ্রহ',
-    description: 'Investigating antifouling reverse-osmosis membrane engineering, organic pollutant adsorption (e.g., phenol, xylene), and durable solar-assisted purification.',
-    descriptionBn: 'অ্যান্টিফাউলিং রিভার্স-অসমোসিস মেমব্রেন, জৈব দূষক শোষণ ও দীর্ঘস্থায়ী সৌর পানি পরিশোধন ব্যবস্থা।',
+    subtitle: 'Interdisciplinary Interest',
+    subtitleBn: 'আন্তঃবিভাগীয় আগ্রহ',
+    description:
+      'Antifouling reverse-osmosis membrane engineering, organic pollutant adsorption (phenol, xylene), and durable solar-assisted purification systems.',
+    descriptionBn:
+      'অ্যান্টিফাউলিং রিভার্স-অসমোসিস মেমব্রেন, জৈব দূষক শোষণ ও দীর্ঘস্থায়ী সৌর পানি পরিশোধন ব্যবস্থা।',
     topics: [
       'Antifouling reverse-osmosis membranes',
       'Nanomaterial-based adsorbents',
@@ -423,7 +482,6 @@ export const RESEARCH_DIRECTIONS: ResearchDirection[] = [
       'Solar-driven water purification',
       'Membrane surface modification & durability',
     ],
-    contextNote: 'International desalination research ecosystems (such as the UNESCO Chair on Desalination and Water Treatment) are referenced only as illustrative examples of relevant global programs, with no implied affiliation.',
   },
 ];
 
@@ -432,41 +490,51 @@ export const ROADMAP_STAGES = [
     stage: '01',
     title: 'Existing Foundation',
     titleBn: 'বিদ্যমান ভিত্তি',
-    status: 'Completed / Active Base',
-    description: 'Undergraduate degree in Applied Chemistry & Chemical Engineering, synthesis and study of TiO₂-, Cu₂O-, CuS-, γ-Al₂O₃-, ZnO-, CuO-, and GO/ZnO-based nanomaterials, and BCSIR research assistantship experience.',
-    descriptionBn: 'ফলিত রসায়ন ও কেমিক্যাল ইঞ্জিনিয়ারিংয়ে স্নাতক ডিগ্রি, TiO₂, Cu₂O, CuS, γ-Al₂O₃, ZnO, CuO ও GO/ZnO-ভিত্তিক ন্যানোম্যাটেরিয়ালস সংশ্লেষণ ও গবেষণা এবং বিসিএসআইআর গবেষণা অভিজ্ঞতা।',
+    status: 'Established Base',
+    description:
+      'B.Sc. in Applied Chemistry & Chemical Engineering, synthesis and characterization of TiO₂-, Cu₂O-, CuS-, γ-Al₂O₃-, ZnO-, and GO/ZnO-based nanomaterials, and BCSIR research experience.',
+    descriptionBn:
+      'ফলিত রসায়ন ও কেমিক্যাল ইঞ্জিনিয়ারিংয়ে স্নাতক ডিগ্রি, TiO₂, Cu₂O, CuS, γ-Al₂O₃, ZnO ও GO/ZnO-ভিত্তিক ন্যানোম্যাটেরিয়ালস সংশ্লেষণ ও গবেষণা এবং বিসিএসআইআর অভিজ্ঞতা।',
   },
   {
     stage: '02',
     title: 'Advanced Research Training',
     titleBn: 'উন্নত গবেষণা প্রশিক্ষণ',
-    status: 'Aspirational Next Step',
-    description: 'Structured postgraduate education (MS/PhD), advanced instrumentation mastery, rigorous experimental design, and computational/statistical data analysis.',
-    descriptionBn: 'স্নাতকোত্তর শিক্ষা (MS/PhD), উন্নত যন্ত্রপাতি পরিচালনা, সুশৃঙ্খল পরীক্ষা নকশা এবং ডেটা বিশ্লেষণ দক্ষতা বৃদ্ধি।',
+    status: 'Next Step',
+    description:
+      'Structured postgraduate education (MS/PhD), advanced electrochemical and structural characterization, rigorous experimental design, and computational modeling.',
+    descriptionBn:
+      'স্নাতকোত্তর শিক্ষা (MS/PhD), উন্নত তড়িৎ-রাসায়নিক ও গঠনগত ক্যারেক্টারাইজেশন, সুশৃঙ্খল পরীক্ষা নকশা এবং কম্পিউটেশনাল মডেলিং।',
   },
   {
     stage: '03',
     title: 'Focused Energy Materials Research',
-    titleBn: 'হাইড্রোজেন ও ব্যাটারি পদার্থে বিশেষায়ন',
-    status: 'Aspirational Stage',
-    description: 'Deep specialization aligned with supervisor expertise in catalyst development for hydrogen production (water splitting / HER / OER) and advanced battery electrode materials.',
-    descriptionBn: 'গবেষণা তত্ত্বাবধায়কের নির্দেশনায় হাইড্রোজেন উৎপাদনের ক্যাটালিস্ট এবং উন্নত ব্যাটারি ইলেকট্রোড ম্যাটেরিয়ালসে গভীর বিশেষায়ন।',
+    titleBn: 'ব্যাটারি ও হাইড্রোজেন পদার্থে বিশেষায়ন',
+    status: 'Graduate Specialization',
+    description:
+      'Deep specialization in next-generation battery materials (Li-ion/Na-ion electrodes and interfaces) and catalyst development for green hydrogen production (HER/OER).',
+    descriptionBn:
+      'পরবর্তী প্রজন্মের ব্যাটারি ম্যাটেরিয়ালস (Li-ion/Na-ion ইলেকট্রোড ও ইন্টারফেস) এবং সবুজ হাইড্রোজেন উৎপাদনের ক্যাটালিস্টে গভীর বিশেষায়ন।',
   },
   {
     stage: '04',
     title: 'Advanced Research Capability',
     titleBn: 'উচ্চতর গবেষণা সক্ষমতা',
-    status: 'Aspirational Stage',
-    description: 'Leading reproducible experiments, publishing peer-reviewed findings responsibly, and collaborating effectively across interdisciplinary teams.',
-    descriptionBn: 'নির্ভুল ও পুনরাবৃত্তিযোগ্য পরীক্ষা পরিচালনা, মানসম্মত গবেষণা প্রকাশনা এবং আন্তঃবিভাগীয় দলগত সহযোগিতা।',
+    status: 'Mid-Term Milestone',
+    description:
+      'Leading reproducible experiments, publishing peer-reviewed findings in energy materials, and collaborating across international interdisciplinary teams.',
+    descriptionBn:
+      'নির্ভুল ও পুনরাবৃত্তিযোগ্য পরীক্ষা পরিচালনা, মানসম্মত আন্তর্জাতিক প্রকাশনা এবং আন্তঃবিভাগীয় দলগত গবেষণা সহযোগিতা।',
   },
   {
     stage: '05',
     title: 'Long-Term Scientific Contribution',
     titleBn: 'দীর্ঘমেয়াদি বৈজ্ঞানিক অবদান',
-    status: 'Long-Term Goal',
-    description: 'Contributing meaningfully to functional materials development, sustainable technologies, and accessible scientific education.',
-    descriptionBn: 'কার্যকরী পদার্থ উদ্ভাবন, টেকসই প্রযুক্তি এবং সহজলভ্য বিজ্ঞান শিক্ষায় দীর্ঘমেয়াদি অবদান রাখা।',
+    status: 'Long-Term Vision',
+    description:
+      'Contributing meaningfully to clean energy storage, sustainable hydrogen technologies, and accessible scientific mentorship.',
+    descriptionBn:
+      'পরিচ্ছন্ন শক্তি সঞ্চয়, টেকসই হাইড্রোজেন প্রযুক্তি এবং সহজলভ্য বিজ্ঞান শিক্ষায় দীর্ঘমেয়াদি অবদান রাখা।',
   },
 ];
 
@@ -556,103 +624,215 @@ export const TEACHING_EXPERIENCES = [
   {
     id: 'bridgewater',
     role: 'Science Teacher',
-    institution: 'Bridgewater International School (official name subject to confirmation)',
+    institution: 'Bridgewater International School',
     location: 'Sinamangal, Kathmandu, Nepal',
-    period: 'Current Role (exact dates pending confirmation)',
+    period: '2026 – Present',
     level: 'Classes 8, 9, and 10',
-    summary: 'Preparing concept-based science lessons, classroom exercises, educational notes, and examination assessments while encouraging scientific curiosity.',
-    summaryBn: 'ধারণাভিত্তিক বিজ্ঞান পাঠ পরিকল্পনা, শ্রেণিকক্ষের অনুশীলনী, নোট ও পরীক্ষা প্রস্তুতিমূলক প্রশ্ন তৈরির মাধ্যমে শিক্ষার্থীদের বিজ্ঞানমনস্ক করে তোলা।',
+    summary:
+      'Preparing concept-based science lessons, classroom exercises, educational notes, and examination assessments while encouraging scientific curiosity.',
+    summaryBn:
+      'ধারণাভিত্তিক বিজ্ঞান পাঠ পরিকল্পনা, শ্রেণিকক্ষের অনুশীলনী, নোট ও পরীক্ষা প্রস্তুতিমূলক প্রশ্ন তৈরির মাধ্যমে শিক্ষার্থীদের বিজ্ঞানমনস্ক করে তোলা।',
   },
   {
     id: 'private-tutoring',
     role: 'Private Tutor (English-Version Curriculum)',
     institution: 'Independent Academic Support',
-    location: 'Bangladesh (during undergraduate studies)',
-    period: 'Concurrent with B.Sc. Studies',
+    location: 'Kushtia & Dhaka, Bangladesh',
+    period: '2021 – 2025',
     level: 'School-level Mathematics, Science & English',
-    summary: 'Delivered tailored one-to-one and small-group tutoring to English-version school students, adapting explanations to individual learning needs while supporting educational expenses.',
-    summaryBn: 'স্নাতক অধ্যয়নকালে বাংলাদেশের ইংলিশ ভার্সন স্কুল শিক্ষার্থীদের গণিত, বিজ্ঞান ও ইংরেজিতে ব্যক্তিগত শিক্ষাদান।',
+    summary:
+      'Delivered tailored one-to-one and small-group tutoring to English-version school students, adapting explanations to individual learning needs while supporting educational expenses.',
+    summaryBn:
+      'স্নাতক অধ্যয়নকালে বাংলাদেশের ইংলিশ ভার্সন স্কুল শিক্ষার্থীদের গণিত, বিজ্ঞান ও ইংরেজিতে ব্যক্তিগত শিক্ষাদান।',
   },
   {
     id: 'siddharth',
     role: 'Science Instructor',
     institution: 'Siddharth Coaching Center',
-    location: 'Nepal / Remote during university closure',
-    period: 'Approx. 8 months (during COVID-19 pandemic)',
+    location: 'Nepal (Remote & In-Person)',
+    period: '2020 – 2021 (8 months)',
     level: 'Classes 8, 9, and 10 — Science',
-    summary: 'Prepared structured lessons, concept-focused explanations, and exam preparation support for secondary students while university classes were suspended.',
-    summaryBn: 'কোভিড-১৯ মহামারিতে বিশ্ববিদ্যালয় বন্ধ থাকাকালীন প্রায় আট মাস অষ্টম থেকে দশম শ্রেণির শিক্ষার্থীদের বিজ্ঞান পড়ানো।',
+    summary:
+      'Prepared structured lessons, concept-focused explanations, and exam preparation support for secondary students during university closure.',
+    summaryBn:
+      'বিশ্ববিদ্যালয় বন্ধ থাকাকালীন প্রায় আট মাস অষ্টম থেকে দশম শ্রেণির শিক্ষার্থীদের বিজ্ঞান পড়ানো।',
   },
   {
     id: 'voluntary',
     role: 'Voluntary Community Teacher',
     institution: 'Community Education Support',
-    location: 'Post-Class 12 Initiative',
-    period: 'After Class 12 completion',
+    location: 'Community Initiative',
+    period: '2018 – 2019',
     level: 'Classes 1–8 (Mathematics, Science & English)',
-    summary: 'Offered free academic assistance to local children as a voluntary contribution toward foundational literacy, numeracy, and educational encouragement.',
-    summaryBn: 'দ্বাদশ শ্রেণির পর সম্পূর্ণ বিনামূল্যে প্রথম থেকে অষ্টম শ্রেণির শিশুদের গণিত, বিজ্ঞান ও ইংরেজিতে স্বেচ্ছাসেবী শিক্ষাদান।',
+    summary:
+      'Offered free academic assistance to local children as a voluntary contribution toward foundational literacy, numeracy, and educational encouragement.',
+    summaryBn:
+      'দ্বাদশ শ্রেণির পর সম্পূর্ণ বিনামূল্যে প্রথম থেকে অষ্টম শ্রেণির শিশুদের গণিত, বিজ্ঞান ও ইংরেজিতে স্বেচ্ছাসেবী শিক্ষাদান।',
   },
 ];
 
-export const TRAINING_AND_AWARDS = {
-  trainings: [
-    {
-      title: 'Research Training in Nanomaterial Synthesis and Advanced Characterization Techniques',
-      institution: 'BCSIR Laboratories',
-      date: 'March 2026',
-      note: 'Professional development training (confirm certificate details before external submission).',
-    },
-    {
-      title: 'Sustainable Research in Nanotechnology',
-      institution: 'Islamic University, Bangladesh',
-      date: 'December 2025',
-      note: 'Academic seminar/training participation in nanotechnology sustainability.',
-    },
-    {
-      title: 'Industrial Process Unit Operations and Process Control Techniques',
-      institution: 'Training Institute for Chemical Industries (TICI)',
-      date: 'February 2025',
-      note: 'Foundational industrial chemical engineering process training.',
-    },
-    {
-      title: 'IELTS Teacher Training',
-      institution: 'IDP Education Ltd.',
-      date: '14 November 2026 (confirm certificate date)',
-      note: 'Pedagogical teacher training only; does not indicate official IELTS examiner status.',
-    },
-  ],
-  awards: [
-    {
-      title: 'Academic Excellence Award',
-      institution: 'Islamic University, Kushtia-7003, Bangladesh',
-      date: 'B.Sc. Tenure (verify exact award date)',
-      note: 'Recognizes strong academic performance (CGPA 3.69/4.00; ranked 2nd among 40 international students, per CV).',
-    },
-    {
-      title: "Supervisor's Research Methodology Award",
-      institution: 'BCSIR Laboratories',
-      date: 'Verify exact award date',
-      note: 'Recorded recognition for experimental discipline and research methodology support (confirm official certificate title).',
-    },
-    {
-      title: 'Mahatma Gandhi Scholarship Scheme',
-      institution: 'Government of India',
-      date: 'Classes 11–12',
-      note: 'Academic scholarship distinguished separately from university awards and professional training (supporting document pending upload).',
-    },
-  ],
-};
+export interface CredentialItem {
+  id: string;
+  title: string;
+  institution: string;
+  date: string;
+  credentialId?: string;
+  description: string;
+  fileId?: string;
+}
+
+export const INITIAL_TRAININGS: CredentialItem[] = [
+  {
+    id: 'train-idp-2026',
+    title: 'IELTS Teacher Training — Writing: Understanding the Assessment Criteria',
+    institution: 'IDP Education Ltd.',
+    date: '14 November 2026',
+    credentialId: '3e30-bb29-058d-9080',
+    description:
+      'NEAS quality-endorsed teacher training program (40 CPD points under English Australia CPD Framework) covering IELTS Writing assessment criteria and pedagogical methodology.',
+  },
+  {
+    id: 'train-bcsir-2026',
+    title: 'Research Training in Nanomaterial Synthesis and Advanced Characterization Techniques',
+    institution: 'BCSIR Laboratories',
+    date: 'March 2026',
+    description:
+      'Hands-on laboratory training covering wet-chemical synthesis, sample preparation, and analytical characterization workflows for functional nanomaterials.',
+  },
+  {
+    id: 'train-iu-2025',
+    title: 'Research Poster Presentation — Sustainable Research & Development in Nanotechnology',
+    institution: 'ACCE Department Alumni Association, Islamic University, Kushtia',
+    date: '13 December 2025',
+    credentialId: '25/RPP/PS038',
+    description:
+      'Presented the research poster "Rapid Microwave-Assisted Green Synthesis of Hexagonal CuS Nanoparticles for Advanced Environmental Applications."',
+  },
+  {
+    id: 'train-tici-2025',
+    title: 'Industrial Process Unit Operation & Process Control Technique',
+    institution: 'Training Institute for Chemical Industries (TICI), BCIC',
+    date: '20 February 2025',
+    credentialId: '27960',
+    description:
+      '4-week intensive training course (25 January – 20 February 2025) covering chemical process unit operations, instrumentation, and control techniques. Final evaluation grade: A+.',
+  },
+  {
+    id: 'train-api-2023',
+    title: 'Role of a Chemist in API Manufacturing Industries',
+    institution: 'Alumni Association of ACCE, Islamic University, Kushtia',
+    date: '23 September 2023',
+    credentialId: '1736/23',
+    description:
+      'Industry-focused training workshop addressing Active Pharmaceutical Ingredient (API) manufacturing workflows, quality assurance, and industrial chemical practices.',
+  },
+];
+
+export type CertificateCategory = 'Registration' | 'Training' | 'Presentation' | 'Workshop' | 'Award';
+
+export interface CertificateItem {
+  id: string;
+  title: string;
+  issuer: string;
+  date: string;
+  category: CertificateCategory;
+  credentialNo?: string;
+  note?: string;
+  imageUrl?: string;
+  fileId?: string;
+}
+
+export const INITIAL_CERTIFICATES: CertificateItem[] = [
+  {
+    id: 'cert-nec-99473',
+    title: 'General Registered Engineer — Chemical Engineering',
+    issuer: 'Nepal Engineering Council (NEC)',
+    date: '6 July 2026',
+    category: 'Registration',
+    credentialNo: '99473',
+    note: 'Official statutory engineering license issued by the Nepal Engineering Council, Kathmandu, Nepal (Serial No. 0001782).',
+    imageUrl: '/assets/aistudio/image_03f3aa43.png',
+  },
+  {
+    id: 'cert-tici-2025',
+    title: 'Industrial Process Unit Operation & Process Control Technique',
+    issuer: 'Training Institute for Chemical Industries (TICI), BCIC',
+    date: '20 February 2025',
+    category: 'Training',
+    credentialNo: '27960',
+    note: '4-week industrial training program (25 January – 20 February 2025) completed with Grade A+ in the final evaluation.',
+    imageUrl: '/assets/aistudio/image_79505b6e.png',
+  },
+  {
+    id: 'cert-iu-poster-2025',
+    title: 'Certificate of Presentation — Research Poster Presentation 2025',
+    issuer: 'ACCE Dept. Alumni Association, Islamic University, Kushtia',
+    date: '13 December 2025',
+    category: 'Presentation',
+    credentialNo: '25/RPP/PS038',
+    note: 'Research poster: "Rapid Microwave-Assisted Green Synthesis of Hexagonal CuS Nanoparticles for Advanced Environmental Applications."',
+    imageUrl: '/assets/aistudio/image_40c996ec.png',
+  },
+  {
+    id: 'cert-idp-ielts-2026',
+    title: 'IELTS Teacher Training — Writing Assessment Criteria',
+    issuer: 'IDP Education Ltd.',
+    date: '14 November 2026',
+    category: 'Training',
+    credentialNo: '3e30-bb29-058d-9080',
+    note: 'NEAS quality-endorsed completion certificate recognizing 40 CPD points under English Australia’s CPD Framework.',
+    imageUrl: '/assets/aistudio/image_74bbcf2c.png',
+  },
+  {
+    id: 'cert-api-workshop-2023',
+    title: 'Role of a Chemist in API Manufacturing Industries',
+    issuer: 'Alumni Association of ACCE, Islamic University, Kushtia',
+    date: '23 September 2023',
+    category: 'Workshop',
+    credentialNo: '1736/23',
+    note: 'Practical industry workshop held at the Department of Applied Chemistry & Chemical Engineering, Islamic University.',
+    imageUrl: '/assets/aistudio/image_b3d9365a.png',
+  },
+];
+
+export const INITIAL_AWARDS: CredentialItem[] = [
+  {
+    id: 'award-iu-excellence',
+    title: 'Academic Excellence Award',
+    institution: 'Islamic University, Kushtia-7003, Bangladesh',
+    date: '2025',
+    description:
+      'Awarded in recognition of sustained academic achievement (CGPA 3.69/4.00; ranked 2nd among 40 international students).',
+  },
+  {
+    id: 'award-bcsir-methodology',
+    title: "Supervisor's Research Methodology Award",
+    institution: 'BCSIR Laboratories',
+    date: '2026',
+    description:
+      'Recognizes experimental discipline, meticulous laboratory recordkeeping, and contributions to research methodology.',
+  },
+  {
+    id: 'award-mg-scholarship',
+    title: 'Mahatma Gandhi Scholarship Scheme',
+    institution: 'Government of India',
+    date: 'Classes 11–12',
+    description:
+      'Competitive academic scholarship awarded for merit-based higher secondary studies.',
+  },
+];
 
 export const RECENT_UPDATES = [
   {
-    date: '2026 (per CV)',
+    id: 'upd-1',
+    date: '2026',
     category: 'Publication',
-    title: 'Co-authored paper recorded in Chemistry of Inorganic Materials on nanocrystalline γ-Al₂O₃',
-    titleBn: 'ন্যানোক্রিস্টালাইন γ-Al₂O₃ বিষয়ক সহ-লিখিত গবেষণাপত্র Chemistry of Inorganic Materials-এ নথিভুক্ত',
+    title: 'Co-authored paper in Chemistry of Inorganic Materials on nanocrystalline γ-Al₂O₃',
+    titleBn: 'ন্যানোক্রিস্টালাইন γ-Al₂O₃ বিষয়ক সহ-লিখিত গবেষণাপত্র Chemistry of Inorganic Materials-এ প্রকাশিত',
     link: '/publications',
   },
   {
+    id: 'upd-2',
     date: 'March 2026',
     category: 'Training',
     title: 'Research Training in Nanomaterial Synthesis and Advanced Characterization at BCSIR Laboratories',
@@ -660,6 +840,7 @@ export const RECENT_UPDATES = [
     link: '/credentials',
   },
   {
+    id: 'upd-3',
     date: 'December 2025',
     category: 'Poster Presentation',
     title: 'Presented research poster on microwave-assisted green synthesis of hexagonal CuS nanoparticles at Islamic University',
@@ -667,6 +848,7 @@ export const RECENT_UPDATES = [
     link: '/publications',
   },
   {
+    id: 'upd-4',
     date: 'November 2025',
     category: 'Education',
     title: 'Completed B.Sc. in Applied Chemistry and Chemical Engineering (CGPA 3.69/4.00) at Islamic University',
@@ -686,24 +868,32 @@ export interface BlogResourceItem {
 }
 
 export const BLOG_RESOURCES: BlogResourceItem[] = [
-  // Materials Science
   {
     id: 'res-intro-nano',
     category: 'Materials Science',
     title: 'Introduction to Nanomaterials',
     titleBn: 'ন্যানোম্যাটেরিয়ালসের পরিচিতি',
-    summary: 'Planned beginner-friendly guide explaining scale-dependent properties, surface-to-volume ratios, and real-world applications.',
-    summaryBn: 'ন্যানোস্কেলের বৈশিষ্ট্য, পৃষ্ঠতল-আয়তন অনুপাত এবং বাস্তব প্রয়োগ নিয়ে পরিকল্পিত সহজবোধ্য নির্দেশিকা।',
+    summary: 'Beginner-friendly guide explaining scale-dependent properties, surface-to-volume ratios, and real-world applications.',
+    summaryBn: 'ন্যানোস্কেলের বৈশিষ্ট্য, পৃষ্ঠতল-আয়তন অনুপাত এবং বাস্তব প্রয়োগ নিয়ে সহজবোধ্য নির্দেশিকা।',
     outline: ['What defines the nanoscale (1–100 nm)', 'Why optical and catalytic properties change', 'Overview of wet-chemical vs. physical synthesis'],
   },
   {
-    id: 'res-photocatalysis',
+    id: 'res-battery-basics',
     category: 'Materials Science',
-    title: 'Understanding Photocatalysis',
-    titleBn: 'ফটোক্যাটালিসিস বোঝা',
-    summary: 'Conceptual walkthrough of semiconductor band gaps, electron–hole pair generation, and heterojunction strategies.',
-    summaryBn: 'সেমিকন্ডাক্টর ব্যান্ড গ্যাপ, ইলেকট্রন-হোল পেয়ার এবং হেটারোজাংশন কৌশলের ধারণাগত ব্যাখ্যা।',
-    outline: ['Light absorption and band-gap excitation', 'Charge recombination challenges', 'Role of dye degradation tests in evaluation'],
+    title: 'Fundamentals of Li-ion & Na-ion Battery Materials',
+    titleBn: 'Li-ion ও Na-ion ব্যাটারি ম্যাটেরিয়ালসের মৌলিক ধারণা',
+    summary: 'Accessible overview of anode/cathode structures, ion transport, and interfacial stability in electrochemical energy storage.',
+    summaryBn: 'তড়িৎ-রাসায়নিক শক্তি সঞ্চয়ে অ্যানোড/ক্যাথোড গঠন, আয়ন পরিবহন ও ইন্টারফেস স্থায়িত্বের পরিচিতি।',
+    outline: ['Key components of a rechargeable battery', 'Role of nanostructured oxides and carbon composites', 'Current challenges in capacity retention and safety'],
+  },
+  {
+    id: 'res-h2-catalysis',
+    category: 'Materials Science',
+    title: 'Catalysts for Green Hydrogen Production (HER & OER)',
+    titleBn: 'সবুজ হাইড্রোজেন উৎপাদনের ক্যাটালিস্ট (HER ও OER)',
+    summary: 'Conceptual walkthrough of water splitting, overpotential, semiconductor heterojunctions, and earth-abundant catalyst design.',
+    summaryBn: 'ওয়াটার স্প্লিটিং, ওভারপটেনশিয়াল, সেমিকন্ডাক্টর হেটারোজাংশন ও ক্যাটালিস্ট নকশার ধারণাগত ব্যাখ্যা।',
+    outline: ['Photocatalytic vs. electrocatalytic water splitting', 'Why active-site engineering matters', 'Charge separation in heterojunctions'],
   },
   {
     id: 'res-xrd-sem-tem',
@@ -724,23 +914,13 @@ export const BLOG_RESOURCES: BlogResourceItem[] = [
     outline: ['Start with Title, Abstract, and Figures', 'Identify the research gap and methodology', 'Evaluate limitations and evidence critically'],
   },
   {
-    id: 'res-research-ethics',
-    category: 'Materials Science',
-    title: 'Research Ethics and Scientific Integrity',
-    titleBn: 'গবেষণা নৈতিকতা ও বৈজ্ঞানিক সততা',
-    summary: 'Honest reporting, plagiarism prevention, accurate citation, and transparent distinction between data and concepts.',
-    summaryBn: 'সৎ ডেটা প্রতিবেদন, প্লেজারিজম প্রতিরোধ ও সঠিক উদ্ধৃতির গুরুত্ব।',
-    outline: ['Data integrity and proper recordkeeping', 'Authorship transparency', 'Avoiding citation fabrication'],
-  },
-  // Scholarships & PG
-  {
     id: 'res-official-scholarships',
     category: 'Scholarships & PG',
     title: 'Finding Official Scholarship Opportunities',
     titleBn: 'অফিশিয়াল স্কলারশিপ খুঁজে পাওয়ার উপায়',
-    summary: 'How Bangladeshi and Nepali students can verify official government and university scholarship portals and avoid scams.',
+    summary: 'How Bangladeshi and Nepali students can verify Fulbright, DAAD, MEXT, Erasmus Mundus, CSC, and Commonwealth portals.',
     summaryBn: 'বাংলাদেশি ও নেপালি শিক্ষার্থীরা কীভাবে সরকারি ও বিশ্ববিদ্যালয়ের নির্ভরযোগ্য বৃত্তির উৎস যাচাই করবেন।',
-    outline: ['Verify domains and official announcements', 'Track eligibility windows realistically', 'Warning signs of scholarship scams'],
+    outline: ['Verify official program domains and announcements', 'Track eligibility windows realistically', 'Warning signs of scholarship scams'],
   },
   {
     id: 'res-academic-cv',
@@ -769,7 +949,6 @@ export const BLOG_RESOURCES: BlogResourceItem[] = [
     summaryBn: 'ল্যাবের সাম্প্রতিক কাজ পড়ে অধ্যাপকদের কাছে সংক্ষিপ্ত ও পেশাদার ইমেইল পাঠানোর নিয়ম।',
     outline: ['Reading recent group papers first', 'Writing a specific 3-paragraph email', 'What attachments to include'],
   },
-  // IELTS
   {
     id: 'res-ielts-writing',
     category: 'IELTS',
@@ -797,7 +976,6 @@ export const BLOG_RESOURCES: BlogResourceItem[] = [
     summaryBn: 'মুখস্থ না করে সাবলীলতা, উচ্চারণ ও গুছিয়ে উত্তর দেওয়ার অনুশীলন।',
     outline: ['Structuring Part 2 cue cards naturally', 'Extending Part 3 reasoning', 'Self-recording feedback loops'],
   },
-  // Academic Planning
   {
     id: 'res-after-10',
     category: 'Academic Planning',
@@ -808,22 +986,12 @@ export const BLOG_RESOURCES: BlogResourceItem[] = [
     outline: ['Understanding stream prerequisites', 'Balancing interest and strengths', 'Exploring diverse career paths'],
   },
   {
-    id: 'res-bachelor-guide',
-    category: 'Academic Planning',
-    title: "Selecting a Bachelor's Degree & Exploring Research Careers",
-    titleBn: 'স্নাতক ডিগ্রি নির্বাচন ও গবেষণা ক্যারিয়ার',
-    summary: 'Comparing science and engineering degrees, internship planning, and early preparation for postgraduate study.',
-    summaryBn: 'বিজ্ঞান ও প্রকৌশল ডিগ্রির তুলনা, ইন্টার্নশিপ পরিকল্পনা এবং স্নাতকোত্তর প্রস্তুতি।',
-    outline: ['Curriculum comparison checklist', 'Building lab and project habits early', 'Planning realistic timelines'],
-  },
-  // School Science
-  {
     id: 'res-school-science',
     category: 'School Science',
     title: 'Concept-Based School Science Notes (Classes 8–10)',
     titleBn: 'ধারণাভিত্তিক স্কুল বিজ্ঞান নোট (শ্রেণি ৮–১০)',
-    summary: 'Planned clear explanations, everyday examples, and structured examination practice notes.',
-    summaryBn: 'বাস্তব উদাহরণ ও অনুশীলন প্রশ্নসহ সহজবোধ্য বিজ্ঞান নোটের পরিকল্পিত সংগ্রহ।',
+    summary: 'Clear explanations, everyday examples, and structured examination practice notes.',
+    summaryBn: 'বাস্তব উদাহরণ ও অনুশীলন প্রশ্নসহ সহজবোধ্য বিজ্ঞান নোটের সংগ্রহ।',
     outline: ['Core physics & chemistry principles', 'Worked examples and diagrams', 'Revision checklists for board exams'],
   },
 ];
@@ -833,67 +1001,138 @@ export const DOCUMENTS_LIST = [
     id: 'academic-cv',
     title: 'Academic Curriculum Vitae (CV)',
     titleBn: 'একাডেমিক জীবনবৃত্তান্ত (CV)',
-    description: 'Full academic record, education, BCSIR research experience, thesis, publications, technical skills, and credentials.',
-    fileNameHint: 'public/documents/Md_Mobashir_Reza_Academic_CV.pdf',
-    status: 'Placeholder — attach your actual PDF to enable live preview/download',
+    description: 'Comprehensive academic record covering education, BCSIR research experience, thesis, publications, technical skills, and credentials.',
   },
   {
     id: 'research-statement',
     title: 'Research Statement',
     titleBn: 'গবেষণা বিবৃতি',
-    description: 'Concise statement connecting photocatalysis foundation with postgraduate nanomaterials research objectives.',
-    fileNameHint: 'public/documents/Research_Statement.pdf',
-    status: 'Placeholder — publish only after final review',
+    description: 'Focused research statement detailing postgraduate objectives in battery materials and catalysts for hydrogen production.',
   },
   {
     id: 'research-poster',
     title: 'Conference Research Poster (CuS, Dec 2025)',
     titleBn: 'গবেষণা পোস্টার (CuS, ডিসেম্বর ২০২৫)',
     description: 'Rapid Microwave-Assisted Green Synthesis of Hexagonal CuS Nanoparticles (Islamic University, Bangladesh).',
-    fileNameHint: 'public/documents/CuS_Poster_Dec2025.pdf',
-    status: 'Placeholder — attach poster PDF or image when ready',
   },
   {
     id: 'sop',
-    title: 'Statement of Purpose (Review Copy)',
-    titleBn: 'স্টেটমেন্ট অব পারপাস (খসড়া)',
-    description: 'Keep confidential application drafts private unless you explicitly choose to share a general sample.',
-    fileNameHint: 'Private unless approved for public sharing',
-    status: 'Private by default — do not publish confidential drafts',
+    title: 'Statement of Purpose',
+    titleBn: 'স্টেটমেন্ট অব পারপাস (SOP)',
+    description: 'Academic narrative connecting chemical engineering training with graduate research goals in clean energy materials.',
   },
   {
     id: 'certificates',
     title: 'Selected Certificates & Registration',
     titleBn: 'নির্বাচিত সনদ ও নিবন্ধন',
-    description: 'Academic Excellence Award, NEC registration summary, and verified training certificates (redact personal IDs first).',
-    fileNameHint: 'public/documents/Selected_Certificates_Redacted.pdf',
-    status: 'Placeholder — review for personal identifiers before upload',
+    description: 'Nepal Engineering Council registration, Academic Excellence Award, and verified research training certificates.',
   },
 ];
 
-export const SOCIAL_CHANNELS = [
+export interface VideoItem {
+  id: string;
+  title: string;
+  category: 'Research Showcase' | 'Hydrogen & Batteries' | 'IELTS & Scholarships';
+  url: string;
+  summary: string;
+}
+
+export const INITIAL_VIDEOS: VideoItem[] = [
   {
-    name: 'Facebook',
-    status: 'Coming Soon',
-    plannedContent: 'Scholarship awareness, educational guidance, and Bangla explanations.',
-    plannedContentBn: 'বৃত্তি সচেতনতা, শিক্ষামূলক নির্দেশনা ও বাংলায় সহজ ব্যাখ্যা।',
+    id: 'vid-nanomaterials-overview',
+    title: 'Nanomaterials Synthesis & Energy Storage Research Overview',
+    category: 'Research Showcase',
+    url: '',
+    summary: 'Add a YouTube link in Edit Mode to showcase your research walkthrough or laboratory presentation.',
   },
   {
+    id: 'vid-hydrogen-batteries',
+    title: 'Understanding Battery Materials & Green Hydrogen Catalysts',
+    category: 'Hydrogen & Batteries',
+    url: '',
+    summary: 'Short educational explainer connecting nanostructured materials with clean energy applications.',
+  },
+  {
+    id: 'vid-scholarship-guide',
+    title: 'Scholarship & IELTS Preparation Guidance (English / বাংলা)',
+    category: 'IELTS & Scholarships',
+    url: '',
+    summary: 'Bilingual guidance for Bangladeshi and Nepali students preparing competitive MS/PhD applications.',
+  },
+];
+
+export interface SocialChannelItem {
+  id: string;
+  name: string;
+  handle: string;
+  url: string;
+  status: 'Active' | 'Coming Soon';
+  description: string;
+  descriptionBn: string;
+}
+
+export const INITIAL_CHANNELS: SocialChannelItem[] = [
+  {
+    id: 'ch-whatsapp',
+    name: 'WhatsApp Direct',
+    handle: '+977 980-1772666',
+    url: 'https://wa.me/9779801772666',
+    status: 'Active',
+    description: 'Direct academic networking, student guidance inquiries, and collaboration messages.',
+    descriptionBn: 'সরাসরি একাডেমিক নেটওয়ার্কিং, শিক্ষার্থী নির্দেশনা ও গবেষণা সহযোগিতার বার্তা।',
+  },
+  {
+    id: 'ch-linkedin',
+    name: 'LinkedIn',
+    handle: 'linkedin.com/in/mdreza11b98',
+    url: 'https://www.linkedin.com/in/mdreza11b98',
+    status: 'Active',
+    description: 'Research updates, academic publications, credentials, and international connections.',
+    descriptionBn: 'গবেষণা আপডেট, প্রকাশনা, পেশাগত সনদ এবং আন্তর্জাতিক নেটওয়ার্কিং।',
+  },
+  {
+    id: 'ch-scholar',
+    name: 'Google Scholar',
+    handle: 'user=qNWFqfIAAAAJ',
+    url: 'https://scholar.google.com/citations?hl=en&user=qNWFqfIAAAAJ',
+    status: 'Active',
+    description: 'Verified academic citation profile (std.iu.ac.bd) indexing peer-reviewed nanomaterial research.',
+    descriptionBn: 'যাচাইকৃত গুগল স্কলার প্রোফাইল — প্রকাশিত গবেষণাপত্র ও সাইটেশন তালিকা।',
+  },
+  {
+    id: 'ch-researchgate',
+    name: 'ResearchGate',
+    handle: 'researchgate.net/profile/Md-Mobashir-Reza',
+    url: 'https://www.researchgate.net/profile/Md-Mobashir-Reza',
+    status: 'Active',
+    description: 'Full-text publications, conference posters, research interests, and academic collaboration network.',
+    descriptionBn: 'রিসার্চগেট প্রোফাইল — পূর্ণাঙ্গ গবেষণাপত্র, পোস্টার ও আন্তর্জাতিক গবেষণা নেটওয়ার্ক।',
+  },
+  {
+    id: 'ch-youtube',
     name: 'YouTube',
+    handle: 'Education & Research Hub',
+    url: '',
     status: 'Coming Soon',
-    plannedContent: 'IELTS lessons, scholarship tutorials, research fundamentals, and academic planning.',
-    plannedContentBn: 'আইইএলটিএস পাঠ, স্কলারশিপ টিউটোরিয়াল, গবেষণার মৌলিক বিষয় ও একাডেমিক পরিকল্পনা।',
+    description: 'IELTS lessons, scholarship walkthroughs, research fundamentals, and materials science explainers.',
+    descriptionBn: 'আইইএলটিএস পাঠ, স্কলারশিপ টিউটোরিয়াল ও গবেষণার মৌলিক বিষয় নিয়ে ভিডিও।',
   },
   {
+    id: 'ch-facebook',
+    name: 'Facebook',
+    handle: 'Education & Research Hub',
+    url: '',
+    status: 'Coming Soon',
+    description: 'Scholarship awareness, academic planning posts, and accessible Bangla explanations.',
+    descriptionBn: 'বৃত্তি সচেতনতা, একাডেমিক পরিকল্পনা ও বাংলায় সহজ শিক্ষামূলক পোস্ট।',
+  },
+  {
+    id: 'ch-instagram',
     name: 'Instagram',
+    handle: 'Education & Research Hub',
+    url: '',
     status: 'Coming Soon',
-    plannedContent: 'Educational carousels, IELTS tips, research facts, and short visual explainers.',
-    plannedContentBn: 'শিক্ষামূলক ক্যারোসেল, আইইএলটিএস টিপস ও সংক্ষিপ্ত বৈজ্ঞানিক তথ্য।',
-  },
-  {
-    name: 'WhatsApp',
-    status: 'Coming Soon',
-    plannedContent: 'Study reminders, verified scholarship alerts, and educational announcements.',
-    plannedContentBn: 'অধ্যয়ন স্মারক, যাচাইকৃত বৃত্তি বিজ্ঞপ্তি ও শিক্ষামূলক ঘোষণা।',
+    description: 'Educational carousels, IELTS tips, research summaries, and visual study guides.',
+    descriptionBn: 'শিক্ষামূলক ক্যারোসেল, আইইএলটিএস টিপস ও সংক্ষিপ্ত বৈজ্ঞানিক তথ্য।',
   },
 ];

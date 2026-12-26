@@ -1,23 +1,32 @@
 import { useRef } from 'react';
 import { Upload, X } from 'lucide-react';
-import { usePortfolioAssets } from '../context/PortfolioAssetsContext';
+import { usePortfolioManager } from '../context/PortfolioManagerContext';
 import { useLanguage } from '../context/LanguageContext';
 
 interface PortraitFrameProps {
   compact?: boolean;
-  showUploadHint?: boolean;
+  showEditControls?: boolean;
   className?: string;
 }
 
-export function PortraitFrame({ compact = false, showUploadHint = true, className = '' }: PortraitFrameProps) {
-  const { profilePhotoUrl, setProfilePhoto, clearProfilePhoto } = usePortfolioAssets();
+const DEFAULT_PORTRAIT_URL = '/assets/aistudio/md_reza_fe6559f7.jpeg';
+
+export function PortraitFrame({
+  compact = false,
+  showEditControls = true,
+  className = '',
+}: PortraitFrameProps) {
+  const { files, attachFile, removeFile, isEditMode } = usePortfolioManager();
   const { isBn } = useLanguage();
   const inputRef = useRef<HTMLInputElement>(null);
+
+  const portraitFile = files['profile-photo'];
+  const photoUrl = portraitFile?.dataUrl ?? DEFAULT_PORTRAIT_URL;
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file && file.type.startsWith('image/')) {
-      setProfilePhoto(file);
+      attachFile('profile-photo', file);
     }
     e.target.value = '';
   };
@@ -25,14 +34,17 @@ export function PortraitFrame({ compact = false, showUploadHint = true, classNam
   return (
     <div className={`flex flex-col ${className}`}>
       <div
-        className={`relative overflow-hidden rounded-lg border border-[#DCE3EB] bg-gradient-to-br from-[#0B1F3A] via-[#132D52] to-[#0A5353] ${
-          compact ? 'w-24 h-24 sm:w-28 sm:h-28' : 'w-full aspect-[4/5] max-w-[320px]'
+        className={`relative overflow-hidden rounded-xl border border-[#E2E8F0] shadow-sm ${
+          photoUrl ? 'bg-[#ECECED]' : 'bg-gradient-to-br from-[#0F172A] via-[#1E3A8A] to-[#0D9488]'
+        } ${
+          compact ? 'w-24 h-24 sm:w-28 sm:h-28' : 'w-full aspect-square max-w-[340px]'
         }`}
       >
-        {profilePhotoUrl ? (
+        {photoUrl ? (
           <img
-            src={profilePhotoUrl}
+            src={photoUrl}
             alt="Md Mobashir Reza — Professional Portrait"
+            referrerPolicy="no-referrer"
             className="w-full h-full object-cover object-top"
           />
         ) : (
@@ -45,16 +57,16 @@ export function PortraitFrame({ compact = false, showUploadHint = true, classNam
               <polygon
                 points="40,6 70,23 70,57 40,74 10,57 10,23"
                 fill="none"
-                stroke="#B88E40"
-                strokeWidth="1.25"
-                opacity="0.7"
+                stroke="#5EEAD4"
+                strokeWidth="1.5"
+                opacity="0.85"
               />
               <polygon
                 points="40,16 61,28 61,52 40,64 19,52 19,28"
                 fill="none"
-                stroke="#7CC4C4"
+                stroke="#38BDF8"
                 strokeWidth="1"
-                opacity="0.55"
+                opacity="0.6"
               />
               <text
                 x="40"
@@ -62,7 +74,7 @@ export function PortraitFrame({ compact = false, showUploadHint = true, classNam
                 textAnchor="middle"
                 fill="#FFFFFF"
                 fontFamily="Manrope, sans-serif"
-                fontWeight="700"
+                fontWeight="800"
                 fontSize="16"
                 letterSpacing="1.5"
               >
@@ -71,11 +83,11 @@ export function PortraitFrame({ compact = false, showUploadHint = true, classNam
             </svg>
             {!compact && (
               <>
-                <p className="text-sm font-semibold text-white">Md Mobashir Reza</p>
-                <p className="mt-1 text-xs text-slate-300 leading-relaxed max-w-[200px]">
+                <p className="text-base font-bold text-white">Md Mobashir Reza</p>
+                <p className="mt-1 text-xs text-slate-200 leading-relaxed max-w-[210px]">
                   {isBn
-                    ? 'প্রকৃত প্রোফাইল ছবির জন্য সংরক্ষিত স্থান'
-                    : 'Replaceable space for verified headshot'}
+                    ? 'কেমিক্যাল ইঞ্জিনিয়ারিং স্নাতক · এনার্জি ম্যাটেরিয়ালস'
+                    : 'Chemical Engineering · Energy Materials'}
                 </p>
               </>
             )}
@@ -83,8 +95,8 @@ export function PortraitFrame({ compact = false, showUploadHint = true, classNam
         )}
       </div>
 
-      {showUploadHint && (
-        <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
+      {showEditControls && isEditMode && (
+        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
           <input
             ref={inputRef}
             type="file"
@@ -96,25 +108,25 @@ export function PortraitFrame({ compact = false, showUploadHint = true, classNam
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
-            className="inline-flex items-center gap-1.5 text-[#0D6E6E] hover:text-[#0B1F3A] font-medium transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#CCFBF1] text-[#0F766E] hover:bg-[#99F6E4] font-semibold transition-colors whitespace-nowrap"
           >
-            <Upload className="w-3.5 h-3.5" strokeWidth={1.75} />
-            {profilePhotoUrl
+            <Upload className="w-3.5 h-3.5" strokeWidth={1.9} />
+            {photoUrl
               ? isBn
                 ? 'ছবি পরিবর্তন করুন'
-                : 'Change photo'
+                : 'Change portrait'
               : isBn
-                ? 'নিজের ছবি যুক্ত করুন'
-                : 'Attach your photo'}
+                ? 'হেডশট আপলোড করুন'
+                : 'Upload portrait'}
           </button>
-          {profilePhotoUrl && (
+          {portraitFile && (
             <button
               type="button"
-              onClick={clearProfilePhoto}
-              className="inline-flex items-center gap-1 text-[#475569] hover:text-red-700 transition-colors whitespace-nowrap"
+              onClick={() => removeFile('profile-photo')}
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-[#F1F5F9] text-[#334155] hover:text-[#991B1B] transition-colors whitespace-nowrap"
             >
-              <X className="w-3.5 h-3.5" strokeWidth={1.75} />
-              {isBn ? 'সরান' : 'Reset'}
+              <X className="w-3.5 h-3.5" strokeWidth={1.9} />
+              {isBn ? 'রিসেট' : 'Reset'}
             </button>
           )}
         </div>

@@ -40,40 +40,40 @@ export function BlogResourcesPage() {
   return (
     <>
       <PageMeta
-        title="Blog & Learning Resources"
-        description="Searchable library of planned articles covering nanomaterials, photocatalysis, scholarships, IELTS fundamentals, academic planning, and school science."
+        title="Blog & Learning Resources — Md Mobashir Reza"
+        description="Searchable library of structured guides covering battery materials, green hydrogen catalysts, nanomaterials, scholarships, IELTS fundamentals, and academic planning."
       />
 
       <section className="page-banner">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
           <SectionHeader
             as="h1"
-            kicker={isBn ? 'রিসোর্স লাইব্রেরি · শীঘ্রই আসছে' : 'Learning Resource Library · Planned Topics'}
+            kicker={isBn ? 'রিসোর্স লাইব্রেরি' : 'Learning Resource Library'}
             title={isBn ? 'ব্লগ ও শিক্ষামূলক রিসোর্স' : 'Blog & Educational Resources'}
             subtitle={
               isBn
-                ? 'প্রকাশিত তারিখ বা অযাচাইকৃত উদ্ধৃতি ছাড়াই পরিকল্পিত বিষয়গুলোর রূপরেখা প্রদর্শিত। প্রতিটি পূর্ণাঙ্গ নিবন্ধ প্রস্তুত হলে যুক্ত করা হবে।'
-                : 'Searchable catalog of planned topics labeled “Coming Soon” — no fabricated publication dates, citations, or placeholder filler articles.'
+                ? 'ব্যাটারি ম্যাটেরিয়ালস, সবুজ হাইড্রোজেন, ন্যানোম্যাটেরিয়ালস, বৃত্তি, আইইএলটিএস ও একাডেমিক পরিকল্পনার ওপর গোছানো নির্দেশিকা।'
+                : 'Searchable guides covering energy nanomaterials, characterization basics, global scholarships, IELTS preparation, and academic planning.'
             }
           />
         </div>
       </section>
 
-      <section className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
         {/* Search + Filter Controls */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="relative flex-1 max-w-md">
-            <Search className="w-4 h-4 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#475569] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={isBn ? 'বিষয় বা কীওয়ার্ড অনুসন্ধান করুন…' : 'Search planned topics…'}
+              placeholder={isBn ? 'বিষয় বা কীওয়ার্ড অনুসন্ধান করুন…' : 'Search topics & keywords…'}
               aria-label="Search learning resources"
-              className="w-full pl-9 pr-4 py-2 text-sm bg-white border border-[#DCE3EB] rounded-md text-[#0F172A] placeholder:text-[#94A3B8]"
+              className="w-full pl-10 pr-4 py-2.5 text-sm bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A] placeholder:text-[#475569]"
             />
           </div>
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-2">
             {CATEGORIES.map((cat) => {
               const active = category === cat;
               return (
@@ -81,10 +81,10 @@ export function BlogResourcesPage() {
                   key={cat}
                   type="button"
                   onClick={() => setCategory(cat)}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-md border transition-colors whitespace-nowrap ${
+                  className={`px-3.5 py-2 text-xs font-semibold rounded-lg border transition-all whitespace-nowrap ${
                     active
-                      ? 'bg-[#0B1F3A] text-white border-[#0B1F3A]'
-                      : 'bg-white text-[#475569] border-[#DCE3EB] hover:border-[#0B1F3A]'
+                      ? 'bg-[#0F172A] text-white border-[#0F172A]'
+                      : 'bg-white text-[#334155] border-[#E2E8F0] hover:border-[#0D9488] hover:text-[#0F172A]'
                   }`}
                 >
                   {cat}
@@ -96,39 +96,52 @@ export function BlogResourcesPage() {
 
         {/* Resource Cards */}
         {filtered.length === 0 ? (
-          <div className="mt-10 bg-white border border-[#DCE3EB] rounded-lg p-10 text-center text-sm text-[#475569]">
-            {isBn ? 'কোনো মিল পাওয়া যায়নি। অন্য কীওয়ার্ড চেষ্টা করুন।' : 'No planned topics match your search. Try another keyword or category.'}
+          <div className="mt-10 bg-white border border-[#E2E8F0] rounded-xl p-10 text-center text-base text-[#475569]">
+            {isBn
+              ? 'কোনো মিল পাওয়া যায়নি। অন্য কীওয়ার্ড চেষ্টা করুন।'
+              : 'No topics match your search. Try another keyword or category.'}
           </div>
         ) : (
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
             {filtered.map((item) => {
               const isOpen = expandedId === item.id;
               return (
-                <article key={item.id} className="bg-white border border-[#DCE3EB] rounded-lg p-6 flex flex-col">
-                  <p className="text-xs font-medium text-[#64748B]">
-                    <span className="text-[#0D6E6E]">{item.category}</span>
-                    <span className="mx-2" aria-hidden="true">·</span>
-                    <span className="text-[#8A6520]">{isBn ? 'শীঘ্রই আসছে' : 'Coming Soon'}</span>
+                <article
+                  key={item.id}
+                  className="bg-white border border-[#E2E8F0] rounded-xl p-6 sm:p-7 flex flex-col shadow-xs hover:shadow-md transition-all"
+                >
+                  <p className="text-xs font-semibold uppercase tracking-wide text-[#0D9488]">
+                    {item.category}
                   </p>
-                  <h2 className="mt-2 text-lg font-bold text-[#0B1F3A] leading-snug">
+                  <h2 className="mt-2 text-lg sm:text-[20px] font-semibold text-[#0F172A] leading-snug">
                     {isBn ? item.titleBn : item.title}
                   </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-[#475569] flex-1">
+                  <p className="mt-2.5 text-[15px] leading-[1.65] text-[#334155] flex-1">
                     {isBn ? item.summaryBn : item.summary}
                   </p>
 
-                  <div className="mt-4 pt-3 border-t border-[#EEF2F6]">
+                  <div className="mt-5 pt-4 border-t border-[#E2E8F0]">
                     <button
                       type="button"
                       onClick={() => setExpandedId(isOpen ? null : item.id)}
                       aria-expanded={isOpen}
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#0B1F3A] hover:text-[#0D6E6E] transition-colors"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E3A8A] hover:text-[#0D9488] transition-colors"
                     >
-                      <span>{isOpen ? (isBn ? 'রূপরেখা লুকান' : 'Hide planned outline') : isBn ? 'পরিকল্পিত রূপরেখা দেখুন' : 'View planned outline'}</span>
-                      <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                      <span>
+                        {isOpen
+                          ? isBn
+                            ? 'রূপরেখা লুকান'
+                            : 'Hide topic outline'
+                          : isBn
+                            ? 'বিষয়বস্তুর রূপরেখা দেখুন'
+                            : 'View topic outline'}
+                      </span>
+                      <ChevronDown
+                        className={`w-4 h-4 transition-transform ${isOpen ? 'rotate-180' : ''}`}
+                      />
                     </button>
                     {isOpen && (
-                      <ul className="mt-3 space-y-1.5 text-xs text-[#475569] list-disc pl-5">
+                      <ul className="mt-3 space-y-1.5 text-sm text-[#334155] list-disc pl-5">
                         {item.outline.map((point) => (
                           <li key={point}>{point}</li>
                         ))}

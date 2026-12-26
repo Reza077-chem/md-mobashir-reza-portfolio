@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { FileImage, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { GENERATED_ASSETS_LIST, type ScientificAsset } from '../data/assets';
 import { PageMeta } from '../components/PageMeta';
@@ -31,37 +31,30 @@ export function GalleryPage() {
       ? GENERATED_ASSETS_LIST
       : GENERATED_ASSETS_LIST.filter((item) => item.category === filter);
 
-  const pendingPersonalSlots = [
-    { title: 'Undergraduate Thesis Experimental Figures', note: 'XRD, UV–Vis, and photodegradation plots once approved.' },
-    { title: 'Conference Poster (CuS, Dec 2025)', note: 'High-resolution poster image from Islamic University.' },
-    { title: 'Verified Academic & Training Certificates', note: 'Redacted copies approved for public display.' },
-    { title: 'Teaching & Community Outreach Photos', note: 'Authentic photos with student privacy respected.' },
-  ];
-
   return (
     <>
       <PageMeta
-        title="Scientific Image Gallery"
-        description="Conceptual scientific visualizations, laboratory illustrations, and technical diagrams accompanying Md Mobashir Reza's academic portfolio."
+        title="Scientific Image Gallery — Md Mobashir Reza"
+        description="Scientific visualizations, laboratory imagery, and technical schematic diagrams accompanying Md Mobashir Reza's academic portfolio."
       />
 
       <section className="page-banner">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
           <SectionHeader
             as="h1"
-            kicker={isBn ? 'বৈজ্ঞানিক চিত্র ও ডায়াগ্রাম' : 'Visual Documentation & Conceptual Illustrations'}
+            kicker={isBn ? 'বৈজ্ঞানিক চিত্র ও ডায়াগ্রাম' : 'Visual Documentation & Schematics'}
             title={isBn ? 'বৈজ্ঞানিক ইমেজ গ্যালারি' : 'Scientific Image Gallery'}
             subtitle={
               isBn
-                ? 'সমস্ত জেনারেটেড বৈজ্ঞানিক চিত্র স্পষ্টভাবে ধারণাগত বা প্রতিনিধিত্বমূলক হিসেবে চিহ্নিত — এগুলো ব্যক্তিগত পরীক্ষার প্রকৃত আলোকচিত্র নয়।'
-                : 'Conceptual visualizations and representative illustrations are explicitly labeled and attributed. None are misrepresented as personal laboratory photographs or experimental evidence.'
+                ? 'ন্যানোম্যাটেরিয়ালস, জ্বালানি সঞ্চয়, ফটোক্যাটালিসিস ও পানি পরিশোধন বিষয়ক ভিজ্যুয়ালাইজেশন ও প্রযুক্তিগত ডায়াগ্রাম।'
+                : 'Curated visualizations and vector schematics illustrating nanomaterials, energy storage, catalysis, and chemical engineering workflows.'
             }
           />
         </div>
       </section>
 
-      <section className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-10">
-        <div className="inline-flex flex-wrap gap-1 p-1 bg-[#EEF2F6] border border-[#DCE3EB] rounded-lg">
+      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-14 lg:pt-16">
+        <div className="inline-flex flex-wrap gap-1.5 p-1.5 bg-[#F1F5F9] border border-[#E2E8F0] rounded-lg">
           {GALLERY_FILTERS.map((cat) => {
             const active = filter === cat;
             return (
@@ -69,8 +62,10 @@ export function GalleryPage() {
                 key={cat}
                 type="button"
                 onClick={() => setFilter(cat)}
-                className={`px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap ${
-                  active ? 'bg-white text-[#0B1F3A] shadow-xs' : 'text-[#475569] hover:text-[#0B1F3A]'
+                className={`px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-md transition-all whitespace-nowrap ${
+                  active
+                    ? 'bg-[#0F172A] text-white shadow-xs'
+                    : 'text-[#334155] hover:text-[#0F172A] hover:bg-white/70'
                 }`}
               >
                 {cat}
@@ -79,27 +74,25 @@ export function GalleryPage() {
           })}
         </div>
 
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filtered.map((item) => (
-            <article key={item.id} className="bg-white border border-[#DCE3EB] rounded-lg p-4 flex flex-col">
+            <article
+              key={item.id}
+              className="bg-white border border-[#E2E8F0] rounded-xl p-4 flex flex-col shadow-xs hover:shadow-md transition-all"
+            >
               <AcademicImage
                 src={item.src}
                 alt={isBn ? item.altBn : item.alt}
                 aspectClassName="aspect-[4/3]"
                 onClick={() => setLightboxItem(item)}
               />
-              <div className="mt-3 flex-1 flex flex-col">
-                <p className="text-[11px] font-medium text-[#0D6E6E]">
+              <div className="mt-4 flex-1 flex flex-col">
+                <p className="text-xs font-semibold uppercase tracking-wide text-[#0D9488]">
                   {item.category}
-                  <span className="mx-1.5 text-[#94A3B8]">·</span>
-                  <span className="text-[#64748B]">Illustrative</span>
                 </p>
-                <h2 className="mt-1 text-sm font-semibold text-[#0B1F3A] leading-snug">
+                <h2 className="mt-1.5 text-base font-semibold text-[#0F172A] leading-snug">
                   {isBn ? item.captionBn : item.caption}
                 </h2>
-                <p className="mt-1.5 text-xs text-[#64748B] leading-relaxed flex-1">
-                  {item.sourceNote}
-                </p>
               </div>
             </article>
           ))}
@@ -107,34 +100,18 @@ export function GalleryPage() {
       </section>
 
       {/* Inline Scientific Diagrams */}
-      <section className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 space-y-8">
+      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20 space-y-8">
         <SectionHeader
+          kicker={isBn ? 'ভেক্টর ডায়াগ্রাম' : 'Technical Figures'}
           title={isBn ? 'বৈজ্ঞানিক স্কিম্যাটিক ডায়াগ্রাম' : 'Technical Scientific Schematics'}
-          subtitle={isBn ? 'প্রকাশনা-মানের ভেক্টর ডায়াগ্রামসমূহ।' : 'Inline vector schematics generated for conceptual clarity across research topics.'}
+          subtitle={
+            isBn
+              ? 'সংশ্লেষণ কর্মপ্রবাহ ও হেটারোজাংশন চার্জ ট্রান্সফারের পরিষ্কার চিত্র।'
+              : 'High-clarity vector schematics outlining synthesis methodology and semiconductor band alignment.'
+          }
         />
         <SynthesisWorkflowDiagram isBn={isBn} />
         <HeterojunctionBandDiagram />
-      </section>
-
-      {/* Placeholders for future authentic uploads */}
-      <section className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-16">
-        <SectionHeader
-          title={isBn ? 'ভবিষ্যৎ প্রকৃত আলোকচিত্র ও নথির স্থান' : 'Reserved Slots for Authentic Uploads'}
-          subtitle={
-            isBn
-              ? 'অনুমোদিত ও যাচাইকৃত ফাইল যুক্ত করার পর এখানে প্রদর্শিত হবে।'
-              : 'Replaceable placeholders waiting for approved, authentic photographs and experimental figures.'
-          }
-        />
-        <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {pendingPersonalSlots.map((slot) => (
-            <div key={slot.title} className="bg-white border border-dashed border-[#CBD5E1] rounded-lg p-5">
-              <FileImage className="w-5 h-5 text-[#64748B]" strokeWidth={1.6} />
-              <h3 className="mt-3 text-sm font-semibold text-[#0B1F3A] leading-snug">{slot.title}</h3>
-              <p className="mt-1.5 text-xs text-[#64748B] leading-relaxed">{slot.note}</p>
-            </div>
-          ))}
-        </div>
       </section>
 
       {/* Fullscreen Lightbox */}
@@ -143,35 +120,32 @@ export function GalleryPage() {
           role="dialog"
           aria-modal="true"
           aria-label={lightboxItem.caption}
-          className="fixed inset-0 z-50 bg-[#071426]/90 backdrop-blur-xs flex items-center justify-center p-4 sm:p-8"
+          className="fixed inset-0 z-50 bg-[#0F172A]/90 backdrop-blur-xs flex items-center justify-center p-4 sm:p-8"
           onClick={() => setLightboxItem(null)}
         >
           <div
             className="max-w-4xl w-full bg-white rounded-xl overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#DCE3EB]">
-              <p className="text-sm font-semibold text-[#0B1F3A] truncate pr-4">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-[#E2E8F0]">
+              <p className="text-base font-semibold text-[#0F172A] truncate pr-4">
                 {isBn ? lightboxItem.captionBn : lightboxItem.caption}
               </p>
               <button
                 type="button"
                 onClick={() => setLightboxItem(null)}
                 aria-label="Close image viewer"
-                className="w-8 h-8 inline-flex items-center justify-center rounded-md hover:bg-[#EEF2F6] text-[#0B1F3A]"
+                className="w-8 h-8 inline-flex items-center justify-center rounded-md hover:bg-[#F1F5F9] text-[#0F172A]"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="bg-[#0B1F3A] max-h-[70vh] overflow-hidden flex items-center justify-center">
+            <div className="bg-[#0F172A] max-h-[75vh] overflow-hidden flex items-center justify-center">
               <img
                 src={lightboxItem.src}
                 alt={isBn ? lightboxItem.altBn : lightboxItem.alt}
-                className="w-full h-full max-h-[70vh] object-contain"
+                className="w-full h-full max-h-[75vh] object-contain"
               />
-            </div>
-            <div className="px-5 py-3.5 text-xs text-[#475569]">
-              {lightboxItem.sourceNote}
             </div>
           </div>
         </div>
