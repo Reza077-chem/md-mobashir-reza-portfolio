@@ -16,22 +16,22 @@ export function AboutPage() {
       icon: Sparkles,
       title: isBn ? 'বৈজ্ঞানিক কৌতূহল' : 'Scientific Curiosity',
       desc: isBn
-        ? 'প্রাথমিক প্রশ্ন ও পরীক্ষামূলক পর্যবেক্ষণের মাধ্যমে পদার্থের গঠন ও কার্যকারিতা বোঝার আগ্রহ।'
-        : 'Asking grounded questions about how structure, chemistry, and interfaces shape functional behavior.',
+        ? 'প্পারমাণবিক গঠন, পৃষ্ঠতল রসায়ন এবং ইন্টারফেস কীভাবে পদার্থের বাস্তব কার্যকারিতা নিয়ন্ত্রণ করে তা অনুসন্ধান করা।'
+        : 'Investigating how atomic structure, surface chemistry, and interfaces govern real-world material performance.',
     },
     {
       icon: ShieldCheck,
       title: isBn ? 'একাডেমিক সততা' : 'Academic Integrity',
       desc: isBn
-        ? 'সঠিক তথ্য উপস্থাপন, স্বচ্ছ উৎস উল্লেখ এবং যাচাইকৃত ফলাফল ও পরিকল্পনার স্পষ্ট পার্থক্য।'
-        : 'Transparent reporting, accurate citation, and honest distinction between verified work and future goals.',
+        ? 'স্বচ্ছ তথ্য উপস্থাপন, সঠিক তথ্যসূত্র প্রদান এবং যাচাইকৃত ফলাফল ও চলমান অনুমানের মধ্যে স্পষ্ট পার্থক্য বজায় রাখা।'
+        : 'Transparent data reporting, proper attribution, and clear boundaries between validated results and ongoing hypotheses.,
     },
     {
       icon: BookOpen,
       title: isBn ? 'নিরবচ্ছিন্ন শিক্ষা' : 'Continuous Learning',
       desc: isBn
-        ? 'স্নাতকোত্তর গবেষণা ও নতুন ক্যারেক্টারাইজেশন কৌশল শেখার প্রতি স্থায়ী অঙ্গীকার।'
-        : 'Commitment to deepening experimental, analytical, and theoretical foundations through advanced training.',
+        ? 'জটিল পদার্থবিজ্ঞান ও রসায়ন বিষয়ক সমস্যা সমাধানে পরীক্ষামূলক, বিশ্লেষণাত্মক এবং কম্পিউটেশনাল দক্ষতা সম্প্রসারণের অঙ্গীকার।'
+        : 'Commitment to expanding experimental, analytical, and computational skills to tackle complex material questions.',
     },
     {
       icon: FlaskConical,
