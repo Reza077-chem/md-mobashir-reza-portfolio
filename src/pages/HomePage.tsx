@@ -98,7 +98,6 @@ export function HomePage() {
   // Ordered strictly: 1st Battery Materials -> 2nd Hydrogen Production -> 3rd Environmental Water Treatment
   const focusCards = [
     {
-      priority: pickText('Priority 01', 'অগ্রাধিকার ০১', 'प्राथमिकता ०१'),
       accentBar: 'from-[#1E3A8A] to-[#0284C7]',
       linkColor: 'text-[#0369A1]',
       title: pickText(
@@ -116,7 +115,6 @@ export function HomePage() {
       to: '/research-vision#energy',
     },
     {
-      priority: pickText('Priority 02', 'অগ্রাধিকার ০২', 'प्राथमिकता ०२'),
       accentBar: 'from-[#0D9488] to-[#0F766E]',
       linkColor: 'text-[#0F766E]',
       title: pickText(
@@ -134,7 +132,6 @@ export function HomePage() {
       to: '/research-vision#catalysis',
     },
     {
-      priority: pickText('Priority 03', 'অগ্রাধিকার ০৩', 'प्राथमिकता ०३'),
       accentBar: 'from-[#0284C7] to-[#0D9488]',
       linkColor: 'text-[#0284C7]',
       title: pickText(
@@ -163,7 +160,7 @@ export function HomePage() {
   return (
     <>
       <PageMeta
-        title="Academic Portfolio & Energy Materials Research"
+        title="Md Mobashir Reza | Portfolio"
         description="Academic portfolio of Md Mobashir Reza, Chemical Engineering graduate focusing on battery materials, catalysts for hydrogen production, and nanomaterials synthesis."
       />
 
@@ -213,7 +210,7 @@ export function HomePage() {
                     className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#0D9488] hover:bg-[#0F766E] rounded-md transition-colors whitespace-nowrap"
                   >
                     <Download className="w-4 h-4" strokeWidth={1.9} />
-                    {isBn ? 'সিভি ডাউনলোড' : 'Download Academic CV'}
+                    {pickText('Download Academic CV', 'সিভি ডাউনলোড', 'शैक्षिक सीभी डाउनलोड')}
                   </a>
                 ) : (
                   <Link
@@ -254,17 +251,21 @@ export function HomePage() {
                   className="w-full h-full object-cover"
                   loading="eager"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/90 via-[#0F172A]/20 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/75 to-transparent" />
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0D9488] via-[#0284C7] to-[#1E3A8A]" aria-hidden="true" />
-                <div className="absolute bottom-5 left-5 right-5 flex items-end gap-4">
+                <div className="absolute bottom-0 left-0 right-0 p-5 pt-10 flex items-end gap-4 bg-gradient-to-t from-slate-950/95 via-slate-950/80 to-transparent">
                   <PortraitFrame compact showEditControls={false} />
-                  <div className="pb-1 text-white">
-                    <p className="text-base font-bold leading-snug">{t.hero.headline}</p>
-                    <p className="mt-0.5 text-xs text-slate-200 leading-snug">
-                      {PROFILE.degreeShort}
+                  <div className="pb-1 text-white drop-shadow-sm">
+                    <p className="text-base font-bold leading-snug text-white">{t.hero.headline}</p>
+                    <p className="mt-0.5 text-xs font-medium text-slate-100 leading-snug">
+                      {pickText(
+                        PROFILE.degreeShort,
+                        'বি.এসসি. ইন অ্যাপ্লায়েড কেমিস্ট্রি অ্যান্ড কেমিক্যাল ইঞ্জিনিয়ারিং',
+                        'बी.एससी. इन एप्लाइड केमिस्ट्री एण्ड केमिकल इन्जिनियरिङ',
+                      )}
                     </p>
-                    <p className="mt-1 text-xs font-medium text-[#5EEAD4]">
-                      NEC Reg. {PROFILE.necNumber} · {isBn ? 'বাংলাদেশ / নেপাল' : 'Bangladesh · Nepal'}
+                    <p className="mt-1 text-xs font-semibold text-[#5EEAD4]">
+                      NEC Reg. {PROFILE.necNumber} · {pickText('Bangladesh · Nepal', 'বাংলাদেশ · নেপাল', 'बङ्गलादेश · नेपाल')}
                     </p>
                   </div>
                 </div>
@@ -278,7 +279,7 @@ export function HomePage() {
       {/* Academic Snapshot Row */}
       <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 lg:pt-20">
         <SectionHeader
-          kicker={isBn ? 'যোগ্যতা ও অর্জন' : 'Highlights'}
+          kicker={pickText('Highlights', 'যোগ্যতা ও অর্জন', 'मुख्य उपलब्धिहरू')}
           title={t.home.achievementsTitle}
           subtitle={t.home.achievementsSubtitle}
         />
@@ -314,7 +315,7 @@ export function HomePage() {
       {/* Research Focus Areas — 1st Battery, 2nd Hydrogen, 3rd Water */}
       <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 lg:pt-20">
         <SectionHeader
-          kicker={isBn ? 'গবেষণার মূল ক্ষেত্র' : 'Scientific Priorities'}
+          kicker={pickText('Research Interests', 'গবেষণার মূল ক্ষেত্র', 'अनुसन्धान क्षेत्रहरू')}
           title={t.home.focusTitle}
           subtitle={t.home.focusSubtitle}
         />
@@ -329,10 +330,7 @@ export function HomePage() {
                 <AcademicImage src={item.img} alt={item.alt} aspectClassName="aspect-[4/3]" />
               </div>
               <div className="p-6 flex-1 flex flex-col">
-                <p className="text-xs font-semibold text-[#0D9488] uppercase tracking-wider">
-                  {item.priority}
-                </p>
-                <h3 className="mt-2 text-[19px] font-semibold text-[#0F172A] leading-snug">
+                <h3 className="text-[19px] font-bold text-[#0F172A] leading-snug">
                   {item.title}
                 </h3>
                 <p className="mt-2.5 text-base text-[#334155] leading-relaxed flex-1">

@@ -329,10 +329,13 @@ export interface ResearchDirection {
   code: string;
   title: string;
   titleBn: string;
+  titleNe?: string;
   subtitle: string;
   subtitleBn: string;
+  subtitleNe?: string;
   description: string;
   descriptionBn: string;
+  descriptionNe?: string;
   topics: string[];
 }
 
@@ -343,12 +346,16 @@ export const RESEARCH_DIRECTIONS: ResearchDirection[] = [
     code: 'A',
     title: 'Battery Materials & Electrochemical Energy Storage',
     titleBn: 'ব্যাটারি ম্যাটেরিয়ালস ও তড়িৎ-রাসায়নিক শক্তি সঞ্চয়',
-    subtitle: 'First Research Priority · Core MS/PhD Direction',
-    subtitleBn: 'প্রথম গবেষণার অগ্রাধিকার · মূল MS/PhD লক্ষ্য',
+    titleNe: 'ब्याट्री सामग्री र विद्युत-रासायनिक ऊर्जा भण्डारण',
+    subtitle: 'Core MS/PhD Direction',
+    subtitleBn: 'মূল MS/PhD লক্ষ্য',
+    subtitleNe: 'मुख्य MS/PhD दिशा',
     description:
       'Focused on engineering nanostructured electrode materials, transition metal oxide/sulfide/carbon composites, and stable electrode–electrolyte interfaces for next-generation lithium-ion and sodium-ion batteries, alongside electrochemical energy conversion devices.',
     descriptionBn:
       'পরবর্তী প্রজন্মের লিথিয়াম-আয়ন ও সোডিয়াম-আয়ন ব্যাটারির জন্য ন্যানোস্ট্রাকচার্ড ইলেকট্রোড পদার্থ, ট্রানজিশন মেটাল অক্সাইড/সালফাইড/কার্বন কম্পোজিট এবং স্থিতিশীল ইলেকট্রোড–ইলেকট্রোলাইট ইন্টারফেস উন্নয়ন।',
+    descriptionNe:
+      'आगामी पुस्ताका लिथियम-आयन र सोडियम-आयन ब्याट्री तथा विद्युत-रासायनिक ऊर्जा रूपान्तरण उपकरणहरूका लागि न्यानोसंरचित इलेक्ट्रोड सामग्री, ट्रान्जिसन मेटल अक्साइड/सल्फाइड/कार्बन कम्पोजिट र स्थिर इलेक्ट्रोड–इलेक्ट्रोलाइट इन्टरफेस विकासमा केन्द्रित।',
     topics: [
       'Lithium-ion battery anode & cathode materials',
       'Sodium-ion battery electrode architectures',
@@ -365,12 +372,16 @@ export const RESEARCH_DIRECTIONS: ResearchDirection[] = [
     code: 'B',
     title: 'Catalyst Development for Hydrogen Production',
     titleBn: 'হাইড্রোজেন উৎপাদনের জন্য ক্যাটালিস্ট উন্নয়ন',
-    subtitle: 'Second Research Priority · Green H₂ Catalysis',
-    subtitleBn: 'দ্বিতীয় গবেষণার অগ্রাধিকার · সবুজ হাইড্রোজেন ক্যাটালিসিস',
+    titleNe: 'हाइड्रोजन उत्पादनका लागि उत्प्रेरक विकास',
+    subtitle: 'Green H₂ Catalysis',
+    subtitleBn: 'সবুজ হাইড্রোজেন ক্যাটালিসিস',
+    subtitleNe: 'हरित H₂ उत्प्रेरण',
     description:
       'Building on wet-chemical synthesis experience with TiO₂-, Cu₂O-, CuS-, γ-Al₂O₃-, ZnO-, and GO/ZnO-based nanomaterials to design efficient, durable, earth-abundant catalysts for photocatalytic and electrocatalytic hydrogen production (water splitting, HER, and OER).',
     descriptionBn:
       'TiO₂, Cu₂O, CuS, γ-Al₂O₃, ZnO এবং GO/ZnO-ভিত্তিক ন্যানোম্যাটেরিয়ালসের অভিজ্ঞতার ওপর ভিত্তি করে ফটোক্যাটালিটিক ও ইলেকট্রোক্যাটালিটিক হাইড্রোজেন উৎপাদনের (ওয়াটার স্প্লিটিং, HER ও OER) জন্য দক্ষ ও টেকসই ক্যাটালিস্ট উন্নয়ন।',
+    descriptionNe:
+      'TiO₂, Cu₂O, CuS, γ-Al₂O₃, ZnO र GO/ZnO-आधारित न्यानोम्याटेरियल्सको वेट-केमिकल संश्लेषण अनुभवमा आधारित भई फोटोक्याटालिटिक र इलेक्ट्रोक्स्याटालिटिक हाइड्रोजन उत्पादन (वाटर स्प्लिटिङ, HER र OER) का लागि दक्ष र टिकाउ उत्प्रेरकको विकास।',
     topics: [
       'Photocatalytic hydrogen evolution (H₂)',
       'Electrocatalysts for HER & OER (water splitting)',
@@ -388,12 +399,16 @@ export const RESEARCH_DIRECTIONS: ResearchDirection[] = [
     code: 'C',
     title: 'Environmental Materials and Water Treatment',
     titleBn: 'পরিবেশগত পদার্থ ও পানি পরিশোধন',
-    subtitle: 'Third Research Direction · Sustainable Remediation',
-    subtitleBn: 'তৃতীয় গবেষণার দিক · টেকসই পরিবেশ সুরক্ষা',
+    titleNe: 'वातावरणीय सामग्री र पानी शुद्धीकरण',
+    subtitle: 'Sustainable Remediation',
+    subtitleBn: 'টেকসই পরিবেশ সুরক্ষা',
+    subtitleNe: 'दिगो वातावरणीय समाधान',
     description:
       'Extending nanomaterials experience across TiO₂, Cu₂O, CuS, ZnO, GO/ZnO, and related nanocomposites toward practical pollutant degradation, engineered adsorbents, modified separation membranes, and solar-driven water purification.',
     descriptionBn:
       'TiO₂, Cu₂O, CuS, ZnO, GO/ZnO ও সংশ্লিষ্ট ন্যানোকম্পোজিট নিয়ে কাজের অভিজ্ঞতাকে দূষক বিয়োজন, অ্যাডজরবেন্ট, মেমব্রেন পরিবর্তন ও সৌর-চালিত পানি পরিশোধনের দিকে সম্প্রসারণ।',
+    descriptionNe:
+      'TiO₂, Cu₂O, CuS, ZnO, GO/ZnO तथा सम्बन्धित न्यानोकम्पोजिट अनुभवलाई व्यावहारिक प्रदूषक विघटन, एड्जर्बेन्ट, संशोधित मेम्ब्रेन र सौर्य-संचालित पानी शुद्धीकरणतर्फ विस्तार।',
     topics: [
       'Photocatalytic pollutant degradation',
       'Nanomaterial-based adsorbents',

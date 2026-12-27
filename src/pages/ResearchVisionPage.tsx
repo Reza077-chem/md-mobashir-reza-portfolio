@@ -7,30 +7,36 @@ import { SectionHeader } from '../components/SectionHeader';
 import { AcademicImage } from '../components/AcademicImage';
 
 export function ResearchVisionPage() {
-  const { language, isBn } = useLanguage();
+  const { language, isBn, isNe, pickText } = useLanguage();
   const t = UI_COPY[language];
 
   const primaryDirs = RESEARCH_DIRECTIONS.filter((d) => d.tier === 'primary');
   const interDirs = RESEARCH_DIRECTIONS.filter((d) => d.tier === 'interdisciplinary');
 
-  const dirImageMap: Record<string, { src: string; alt: string; caption: string; captionBn: string }> = {
+  const dirImageMap: Record<
+    string,
+    { src: string; alt: string; caption: string; captionBn: string; captionNe: string }
+  > = {
     energy: {
       src: '/images/battery-architecture.png',
       alt: 'Layered cathode and anode architecture with solid-state electrolyte interface for Li⁺/Na⁺ ion transport.',
       caption: 'Layered cathode/anode architecture and solid-state electrolyte interface for Li⁺/Na⁺ ion transport.',
       captionBn: 'Li⁺/Na⁺ আয়ন পরিবহনের জন্য স্তরযুক্ত ক্যাথোড/অ্যানোড কাঠামো ও সলিড-স্টেট ইলেকট্রোলাইট ইন্টারফেস।',
+      captionNe: 'Li⁺/Na⁺ आयन प्रवाहका लागि स्तरीय क्याथोड/एनोड संरचना र सोलिड-स्टेट इलेक्ट्रोलाइट इन्टरफेस।',
     },
     catalysis: {
       src: ASSETS.photocatalysisConcept,
       alt: 'Photocatalytic semiconductor nanoparticles dispersed in aqueous media under solar illumination.',
       caption: 'Semiconductor photocatalyst nanostructures for hydrogen evolution.',
       captionBn: 'হাইড্রোজেন উৎপাদনের জন্য সেমিকন্ডাক্টর ফটোক্যাটালিস্ট ন্যানোস্ট্রাকচার।',
+      captionNe: 'हाइड्रोजन उत्पादनका लागि सेमिकन्डक्टर फोटोक्याटालिस्ट न्यानोसंरचनाहरू।',
     },
     'environmental-water': {
       src: ASSETS.waterTreatment,
       alt: 'Microporous nanofiltration membrane surface interacting with clean water droplets.',
       caption: 'Microporous nanocomposite membrane surface for water purification.',
       captionBn: 'পানি পরিশোধনের জন্য মাইক্রোপোরাস ন্যানোকম্পোজিট মেমব্রেন পৃষ্ঠ।',
+      captionNe: 'पानी शुद्धीकरणका लागि माइक्रोपोरस न्यानोकम्पोजिट मेम्ब्रेन सतह।',
     },
   };
 
@@ -75,10 +81,10 @@ export function ResearchVisionPage() {
         </div>
       </section>
 
-      {/* Primary Research Directions A (Battery), B (Hydrogen), C (Environmental) */}
+      {/* Primary Research Directions: Battery, Hydrogen, Environmental */}
       <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 lg:pt-20">
         <SectionHeader
-          kicker={isBn ? 'মূল অগ্রাধিকারসমূহ' : 'Graduate Research Priorities'}
+          kicker={pickText('Core Research Areas', 'মূল গবেষণার ক্ষেত্রসমূহ', 'मुख्य अनुसन्धान क्षेत्रहरू')}
           title={t.vision.primaryTitle}
         />
         <div className="mt-10 space-y-8">
@@ -91,18 +97,11 @@ export function ResearchVisionPage() {
                 className="bg-white border border-[#E2E8F0] rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch shadow-xs hover:shadow-md transition-all scroll-mt-24"
               >
                 <div className="lg:col-span-7 p-7 sm:p-9 flex flex-col justify-center">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-[#0D9488]">
-                    Direction {dir.code}
-                    <span className="mx-2 text-[#475569]">·</span>
-                    <span className="text-[#0284C7]">
-                      {isBn ? dir.subtitleBn : dir.subtitle}
-                    </span>
-                  </p>
-                  <h3 className="mt-2.5 text-2xl font-bold text-[#0F172A] leading-snug">
-                    {isBn ? dir.titleBn : dir.title}
+                  <h3 className="text-2xl font-bold text-[#0F172A] leading-snug">
+                    {isNe ? (dir.titleNe ?? dir.title) : isBn ? dir.titleBn : dir.title}
                   </h3>
                   <p className="mt-3.5 text-base leading-[1.65] text-[#334155]">
-                    {isBn ? dir.descriptionBn : dir.description}
+                    {isNe ? (dir.descriptionNe ?? dir.description) : isBn ? dir.descriptionBn : dir.description}
                   </p>
                   <ul className="mt-6 pt-5 border-t border-[#E2E8F0] grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-[#334155] list-disc pl-5">
                     {dir.topics.map((topic) => (
@@ -115,7 +114,7 @@ export function ResearchVisionPage() {
                     <AcademicImage
                       src={media.src}
                       alt={media.alt}
-                      caption={isBn ? media.captionBn : media.caption}
+                      caption={pickText(media.caption, media.captionBn, media.captionNe)}
                       aspectClassName="aspect-[4/3]"
                       className="rounded-xl border border-slate-200 shadow-sm overflow-hidden bg-[#0F172A]"
                     />

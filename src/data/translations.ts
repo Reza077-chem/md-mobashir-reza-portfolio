@@ -171,7 +171,8 @@ export const UI_COPY: Record<
       achievementsTitle: 'Academic & Professional Snapshot',
       achievementsSubtitle: 'Highlights demonstrating research preparation for international MS and PhD programs.',
       focusTitle: 'Research Focus Areas',
-      focusSubtitle: 'Primary scientific priorities leading with battery materials, hydrogen catalysis, and environmental nanomaterials.',
+      focusSubtitle:
+        'Primary research interests and focus: synthesis and development of advanced functional materials and nanomaterials for electrochemical energy storage (batteries and related systems), green hydrogen catalysts, and sustainable water treatment.',
       philosophyLabel: 'Personal Research Philosophy',
       philosophyQuote:
         '“My goal is to combine rigorous scientific research, continuous learning, and practical materials development to contribute to sustainable technologies and meaningful scientific progress.”',
@@ -314,7 +315,8 @@ export const UI_COPY: Record<
       achievementsTitle: 'একাডেমিক ও পেশাগত সংক্ষিপ্তসার',
       achievementsSubtitle: 'আন্তর্জাতিক MS ও PhD প্রোগ্রামের জন্য গবেষণা প্রস্তুতির মূল অর্জনসমূহ।',
       focusTitle: 'গবেষণার প্রধান ক্ষেত্রসমূহ',
-      focusSubtitle: 'ব্যাটারি ম্যাটেরিয়ালস, হাইড্রোজেন ক্যাটালিস্ট ও পরিবেশগত ন্যানোম্যাটেরিয়ালসে আমার মূল অগ্রাধিকার।',
+      focusSubtitle:
+        'প্রাথমিক গবেষণার আগ্রহ ও মূল ক্ষেত্র: ইলেকট্রোকেমিক্যাল এনার্জি স্টোরেজ (ব্যাটারি ও সংশ্লিষ্ট ব্যবস্থা), গ্রিন হাইড্রোজেন উৎপাদনের অনুঘটক এবং টেকসই পানি পরিশোধনের জন্য উন্নত কার্যকরী ম্যাটেরিয়াল ও ন্যানোম্যাটেরিয়াল সংশ্লেষণ ও উন্নয়ন।',
       philosophyLabel: 'ব্যক্তিগত গবেষণা দর্শন',
       philosophyQuote:
         '“আমার লক্ষ্য হলো নিখুঁত বৈজ্ঞানিক গবেষণা, নিরবচ্ছিন্ন শিক্ষা এবং ব্যবহারিক পদার্থ উন্নয়নের সমন্বয় ঘটিয়ে টেকসই প্রযুক্তি ও অর্থবহ বৈজ্ঞানিক অগ্রগতিতে অবদান রাখা।”',
@@ -457,7 +459,8 @@ export const UI_COPY: Record<
       achievementsTitle: 'शैक्षिक र व्यावसायिक झलक',
       achievementsSubtitle: 'अन्तर्राष्ट्रिय MS र PhD कार्यक्रमका लागि अनुसन्धान तयारी दर्शाउने प्रमुख उपलब्धिहरू।',
       focusTitle: 'अनुसन्धानका मुख्य क्षेत्रहरू',
-      focusSubtitle: 'ब्याट्री सामग्री, हाइड्रोजन उत्प्रेरक र वातावरणीय न्यानोम्याटेरियल्समा मेरा प्रमुख वैज्ञानिक प्राथमिकताहरू।',
+      focusSubtitle:
+        'मुख्य अनुसन्धान रुचि र केन्द्रबिन्दु: इलेक्ट्रोकेमिकल ऊर्जा भण्डारण (ब्याट्री तथा सम्बन्धित प्रणालीहरू), हरित हाइड्रोजन उत्प्रेरक र दिगो पानी प्रशोधनका लागि उन्नत कार्यात्मक पदार्थ तथा न्यानोमटेरियल्सको संश्लेषण र विकास।',
       philosophyLabel: 'व्यक्तिगत अनुसन्धान दर्शन',
       philosophyQuote:
         '“मेरो उद्देश्य कडा वैज्ञानिक अनुसन्धान, निरन्तर सिकाइ र व्यावहारिक सामग्री विकासको संयोजन गरी दिगो प्रविधि र अर्थपूर्ण वैज्ञानिक प्रगतिमा योगदान पुर्‍याउनु हो।”',
